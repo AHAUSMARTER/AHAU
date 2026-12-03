@@ -2,7 +2,14 @@
 (() => {
   'use strict';
   const endpoint = 'https://llmv1.ahau.edu.cn/v1/chat/completions';
-  const model = 'Deepseek-V4.1-Flash-SS';
+  const model = 'DeepSeek-V4.1-Flash';
+  if (location.hostname === '127.0.0.1' && location.port === '8093') {
+    const previewURL = new URL(location.href);
+    previewURL.hostname = 'localhost';
+    location.replace(previewURL.href);
+    return;
+  }
+  const localPreview = location.hostname === 'localhost' && location.port === '8093';
   const storageKey = 'anau_school_key_session';
   let key = '';
   let settingsPromise;
@@ -107,7 +114,7 @@
       try { data = await response.json(); } catch { throw failure('学校网关未返回有效 JSON，请稍后重试。'); }
       const content = data?.choices?.[0]?.message?.content;
       if (typeof content !== 'string' || !content.trim()) throw failure('学校模型没有返回解析正文，请重试。');
-      publish({ connected: true, message: '校级 DeepSeek 直连成功' });
+      publish({ connected: true, message: `校级模型 ${model} 直连成功` });
       return content.trim();
     } catch (error) {
       if (externalSignal?.aborted) throw Object.assign(new Error('已取消图片识别'), { cancelled:true });
@@ -121,7 +128,7 @@
 
   async function request(messages, { purpose = 'chat', temperature = 0.7, maxTokens = 1500, timeoutMs = 45000 } = {}) {
     // Static GitHub hosting has no API; go directly to the school gateway.
-    if (!location.hostname.endsWith('.github.io')) {
+    if (!localPreview && !location.hostname.endsWith('.github.io')) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -156,7 +163,7 @@
       throw error;
     }
   }
-  window.CampusModel = { request, recognizeImage, configure, get status() { return { ...state, configured: configured() }; } };
+  window.CampusModel = { request, recognizeImage, configure, model, get status() { return { ...state, configured: configured() }; } };
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-model-config]').forEach(button => {
       button.hidden = new URLSearchParams(location.search).get('model_settings') !== '1';

@@ -10,7 +10,7 @@
 
 - 前端：原生 HTML、CSS、JavaScript，多页面静态站点；主要交互逻辑集中于 `anau_agent.js`，样式集中于 `anau_agent.css`。
 - 本地服务：`anau_agent_service.py` 使用 Python 标准库 `http.server`、`urllib` 等提供静态资源和 JSON API。
-- 校级模型：服务端通过 `ANAU_DEEPSEEK_API_KEY` 环境变量读取密钥，调用 `https://llmv1.ahau.edu.cn/v1/chat/completions` 的 `Deepseek-V4.1-Flash-SS`。该服务需要校园网可达。
+- 校级模型：服务端通过 `ANAU_DEEPSEEK_API_KEY` 环境变量读取密钥，调用 `https://llmv1.ahau.edu.cn/v1/chat/completions` 的 `DeepSeek-V4.1-Flash`。该服务需要校园网可达。
 - 数据：当前可见会话存储使用浏览器 `localStorage`；校园静态知识主要在 JS 数据和项目资料文件中。未发现可确认的数据库结构或迁移系统。
 - 项目有 GitHub Pages 静态发布材料；本地 Python 服务绑定 `127.0.0.1`，不要把本地演示服务误认为全校生产后端。
 

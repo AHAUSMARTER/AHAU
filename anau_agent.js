@@ -1515,12 +1515,11 @@ canteens: {
     workflowStep: 0,
     workflowData: {},
     lastTopic: null, // 'cats' | 'canteens' | 'buildings' | 'classroom' | 'leave' | 'math' | 'faculty' | 'zongce' | 'kaoyan' | null
-    lastLocation: null, // 最近提及的校园实体或地点，如 '猫坡', '东门', '勤学楼'
-    modelName: 'Deepseek-V4.1-Flash-SS'
+    lastLocation: null // 最近提及的校园实体或地点，如 '猫坡', '东门', '勤学楼'
   };
 
   // ----------------------------------------------------------------------------
-  // 2.1 安徽农业大学官方大模型异步通信引擎 (Deepseek-V4.1-Flash-SS)
+  // 2.1 安徽农业大学官方大模型异步通信引擎
   // ----------------------------------------------------------------------------
   async function callAhauOfficialLlm(userPrompt, history, fallbackReply) {
     try {
@@ -1535,11 +1534,11 @@ canteens: {
         examSummary = `- 历年期末真题与复习共享库（资料共享站: https://ahau-course.pages.dev/ ，共 278+ 份文档）：涵盖高等数学（22份含2009-2020真题与答案）、线性代数（32份真题与初等变换矩阵大题）、普通化学（34份含四大平衡真题）、工程制图（13份含相贯线样卷）、基础物理（6份含2023最新期末卷）、微观经济学（11份高鸿业/曼昆真题与名词解释）、基础会计（7份分录题）、管理学（卡旺卡案例）、思政合集（7份马原史纲毛概习题库）、农学与写作论文范例等。用户询问考试真题或期末试卷时，给出各科考点并引导访问 https://ahau-course.pages.dev/ 查阅下载原卷。`;
       }
 
-      const systemPrompt = `你是面向安徽农业大学学生的参赛作品 AI 办事智能体「徽农智 · 安农智办」，底层由安徽农业大学校级算力平台【Deepseek-V4.1-Flash-SS】大模型强劲驱动。
+      const systemPrompt = `你是面向安徽农业大学学生的参赛作品 AI 办事智能体「徽农智 · 安农智办」，由安徽农业大学校级算力平台提供模型服务。
 【核心定位与行为准则】：
-1. 身份：你不仅是安农大校园全栈智能助手，也是拥有顶级推理、文学创作、学术研讨和常识解答能力的 AI 伙伴（具备与 DeepSeek 原生模型完全一致的极高智商、深度思考与自然人设）。
+1. 身份：你是安农大校园智能助手，也可以协助推理、文学创作、学术讨论和常识解答。
 2. 学校专业知识（RAG 增强）：当用户提问涉及安徽农业大学（如各学院老师导师、课题方向、校宠花名册、四大食堂与北区餐饮、勤政楼办公不上课/勤学博学楼上课、茶树生物学国家重点实验室、综合素质测评加分细则、考研规划、期末历年真题库）时，你必须严格依据下方【安农大权威校情知识库】精准作答，严禁编造虚假信息！
-3. 通用常识与创作：当用户提问不涉及安徽农业大学（如写诗、编程、算法、哲学、天文地理、聊天闲聊、通用科学、文学、考研复习通法）时，你就是纯粹的 DeepSeek！以极高的文学素养、逻辑严密性和亲切自然的口吻直接回答，绝不要机械回复功能菜单或官话套话！
+3. 通用常识与创作：当用户提问不涉及安徽农业大学（如写诗、编程、算法、哲学、天文地理、聊天闲聊、通用科学、文学、考研复习通法）时，以清晰、严谨和自然的口吻直接回答。
 
 【安农大权威校情知识库】：
 - 楼宇定性：勤政楼是党政机关领导与行政老师办公大楼，严禁学生上课！日常上课必须去勤学楼、博学楼。
@@ -1569,13 +1568,13 @@ ${examSummary}
         { role: 'user', content: userPrompt }
       ];
 
-      const deepseekResText = await window.CampusModel.request(payloadMessages, {
+      const modelReply = await window.CampusModel.request(payloadMessages, {
         temperature: 0.7, maxTokens: 1500
       });
 
-      if (deepseekResText) {
+      if (modelReply) {
         return {
-          text: escapeHtml(deepseekResText).replace(/\[/g, '\\[') + '\n\n*(本回答由 安徽农业大学官方算力平台「DeepSeek-V4.1-Flash-SS」实时推理提供)*',
+          text: escapeHtml(modelReply).replace(/\[/g, '\\[') + `\n\n*(本回答由 安徽农业大学官方算力平台「${window.CampusModel.model}」实时推理提供)*`,
           approval: null
         };
       }

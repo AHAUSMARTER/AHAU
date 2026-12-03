@@ -20,7 +20,7 @@ test('fixed destination, model and output cap; no secret leaks', async () => {
     assert.equal(url, 'https://llmv1.ahau.edu.cn/v1/chat/completions');
     assert.equal(options.headers.Authorization, 'Bearer private-test-key');
     const data = JSON.parse(options.body);
-    assert.equal(data.model, 'Deepseek-V4.1-Flash-SS'); assert.equal(data.max_tokens, 1500);
+    assert.equal(data.model, 'DeepSeek-V4.1-Flash'); assert.equal(data.max_tokens, 1500);
     return Response.json({ choices: [{ message: { content: 'answer private-test-key' } }] });
   });
   assert.equal(response.status, 200);

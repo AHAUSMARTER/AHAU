@@ -22,7 +22,7 @@ test('GitHub uses school directly with authorization and complete chat context',
     assert.equal(options.redirect, 'error');
     assert.equal(options.credentials, 'omit');
     const payload = JSON.parse(options.body);
-    assert.equal(payload.model, 'Deepseek-V4.1-Flash-SS');
+    assert.equal(payload.model, 'DeepSeek-V4.1-Flash');
     assert.equal(payload.stream, false);
     assert.equal(payload.messages.length, 3);
     return answer('real model response');

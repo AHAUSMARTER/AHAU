@@ -25,7 +25,7 @@ GitHub Pages 只提供静态文件，不运行 Python。线上通知页读取带
 - **智能体前端**：`anau_agent.js` 管理本地意图/工作流、校园静态知识、模型请求和 UI；部分能力在浏览器端执行。
 - **会话层**：`anau_real_chat_sessions` 与活动会话 ID 保存于 `localStorage`；不具备服务端用户隔离或跨设备同步。
 - **本地服务**：`anau_agent_service.py` 使用 `ThreadingHTTPServer` 绑定 loopback 地址，向浏览器提供白名单静态资源及 API。
-- **模型网关**：Python `request_model` 读取 `ANAU_DEEPSEEK_API_KEY`，通过 `urllib` 请求 `https://llmv1.ahau.edu.cn/v1/chat/completions`；目标模型 `Deepseek-V4.1-Flash-SS`。可达性依赖校园网环境。
+- **模型网关**：Python `request_model` 读取 `ANAU_DEEPSEEK_API_KEY`，通过 `urllib` 请求 `https://llmv1.ahau.edu.cn/v1/chat/completions`；目标模型 `DeepSeek-V4.1-Flash`。可达性依赖校园网环境。
 - **知识资料**：部分内嵌于 JS 的 `AHAU_KB` 和本地文本/JSON/图片资产；未发现独立知识库服务或完整 RAG 管线。
 
 ## 当前可见 API
@@ -112,7 +112,7 @@ GitHub Pages 只提供静态文件，不运行 Python。线上通知页读取带
 
 ## 恢复后的模型调用路径（2026-11-24，优先于上文历史描述）
 
-大厅 `anau_agent.js` 与错题工坊 `diagnosis.html` 共用 `campus_model.js`。GitHub Pages → 浏览器 → 固定学校 `https://llmv1.ahau.edu.cn/v1/chat/completions`，模型仍为 `Deepseek-V4.1-Flash-SS`。本地等非GitHub入口优先保留同源Python代理，失败后进入学校直连。直连是否成功取决于设备校园网可达性、有效Key、TLS信任及学校CORS许可，不能仅凭站点托管位置判定失败。
+大厅 `anau_agent.js` 与错题工坊 `diagnosis.html` 共用 `campus_model.js`。GitHub Pages → 浏览器 → 固定学校 `https://llmv1.ahau.edu.cn/v1/chat/completions`，模型仍为 `DeepSeek-V4.1-Flash`。本地等非GitHub入口优先保留同源Python代理，失败后进入学校直连。直连是否成功取决于设备校园网可达性、有效Key、TLS信任及学校CORS许可，不能仅凭站点托管位置判定失败。
 
 直连Key由用户在“模型连接”窗口输入，默认仅页面内存，可主动勾选sessionStorage留在同一标签页供刷新/页面跳转使用。兼容既有 `anau_custom_api_key`，不再启动即删除。请求不允许改学校目标地址，禁止重定向发送Authorization，不把Key放入URL、日志、会话消息、源码或地图代理。清除配置按钮移除本机保存的Key。学校共享Key仍应放在受控后端，不恢复公开硬编码；这是应用户要求恢复的按设备配置路径。
 
