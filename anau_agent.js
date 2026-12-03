@@ -4027,12 +4027,12 @@ ${examSummary}
             </div>
           </div>
           <div class="native-chat-header-actions">
-            <button class="btn-new-chat" onclick="window.AnauAgent.createNewSession()" title="开启新对话，旧对话将完整保留在左侧历史记录中">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="btn-new-chat" onclick="window.AnauAgent.createNewSession()" title="开启新对话，旧对话将完整保留在左侧历史记录中">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
-              <span>开启新对话</span>
+              <span>新建对话</span>
             </button>
             <button class="header-icon-btn minimize-btn" onclick="window.AnauAgent.toggleChat()" title="收起工作台"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>

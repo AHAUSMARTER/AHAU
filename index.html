@@ -2083,6 +2083,23 @@
       font-size: 13px !important; color: var(--lobby-secondary) !important; font-weight: 500 !important;
     }
     .anau-lobby .native-chat-header-avatar { display: none; }
+    .anau-lobby .native-chat-header .btn-new-chat {
+      min-height: 44px;
+      padding: 0 14px;
+      gap: 6px;
+      color: var(--lobby-green);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .82), rgba(220, 235, 224, .30));
+      border: 1px solid rgba(49, 98, 68, .28);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(48, 99, 65, .07), 0 2px 6px rgba(39, 81, 54, .10);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      backdrop-filter: blur(14px) saturate(145%);
+      letter-spacing: 0;
+    }
+    .anau-lobby .native-chat-header .btn-new-chat:hover {
+      color: var(--lobby-green);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .89), rgba(202, 225, 209, .40));
+      border-color: rgba(49, 98, 68, .48);
+    }
     .anau-lobby .askb-hero-center {
       inset: 0 0 84px !important; padding: 24px 32px !important;
       justify-content: flex-start; overflow: auto; animation: none;
@@ -2168,7 +2185,7 @@
       .anau-lobby .sidebar-panel.mobile-open { box-shadow: 8px 0 24px #2328221c !important; }
       .anau-lobby .sidebar-mobile-backdrop { backdrop-filter: none; }
       .anau-lobby .accordion-trigger-card, .anau-lobby .btn-antigravity-new { height: 44px !important; }
-      .anau-lobby .native-chat-header { height: 44px !important; padding: 0 20px !important; }
+      .anau-lobby .native-chat-header { height: 52px !important; padding: 0 20px !important; }
       .anau-lobby .askb-hero-center { padding: 20px !important; inset: 0 0 76px !important; }
       .lobby-intro { max-width: 480px; top: calc(-1 * clamp(16px, 5.5svh, 44px)); }
       .anau-lobby .chat-stage-body::before {
@@ -2461,7 +2478,7 @@
   <script src="lib/marked.min.js"></script>
   <!-- 徽农智 · 安农智办 原创全栈智能体引擎 -->
   <script src="campus_model.js?v=school-v41-flash"></script>
-  <script src="anau_agent.js?v=school-v41-flash"></script>
+  <script src="anau_agent.js?v=lobby-glass-button"></script>
   <script src="assets/particle-title.js?v=5" defer></script>
 
   <script>
