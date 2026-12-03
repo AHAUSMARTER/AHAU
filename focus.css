@@ -1,0 +1,171 @@
+.focus-page {
+  margin: 0;
+  background: var(--site-panel);
+  color: var(--site-ink);
+  font: 16px/1.6 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+
+.focus-page *, .focus-page *::before, .focus-page *::after { box-sizing: border-box; }
+.focus-page [hidden] { display: none !important; }
+
+.focus-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.focus-header .site-back { min-height: 44px; }
+.focus-layout {
+  width: min(100% - 40px, 1080px);
+  margin: clamp(25px, 6vw, 70px) auto 48px;
+}
+.focus-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 22px;
+}
+.focus-page-switch { display: none; }
+.focus-heading { margin-bottom: 22px; }
+.focus-heading h1 { margin: 0; font: 600 clamp(2.4rem, 6vw, 4.1rem)/1.15 var(--site-serif); }
+.focus-heading p { margin: 12px 0 0; color: var(--site-secondary); }
+.focus-card {
+  min-width: 0;
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  background: var(--site-paper);
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.focus-setup { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.focus-setup-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.focus-setup label { display: grid; gap: 5px; font-size: .875rem; font-weight: 600; }
+.focus-page input, .focus-page select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #c6cec5;
+  border-radius: 8px;
+  background: var(--site-paper);
+  color: var(--site-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.focus-clock { margin: 0 0 16px; text-align: center; }
+.focus-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 264px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 29%, #fbfdf9 5%, #eef4ec 65%, #dbe9dc 100%);
+}
+.focus-dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.focus-dial-ring circle { fill: none; stroke-width: 5; }
+.focus-dial-track { stroke: #c1d4c4; }
+.focus-dial-fill {
+  stroke: var(--site-green);
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+}
+.focus-dial[data-mode="elapsed"] .focus-dial-fill { stroke-dasharray: 20 80; stroke-dashoffset: 0; }
+.focus-dial-readout {
+  position: absolute;
+  inset: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.focus-clock output {
+  display: block;
+  color: var(--site-green);
+  font-size: clamp(2.15rem, 11vw, 3.65rem);
+  line-height: 1.1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+}
+.focus-clock p { margin: 7px 0; overflow-wrap: anywhere; }
+#focus-active-task { max-width: 100%; font-size: .85rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.focus-status { min-height: 1.6em; color: var(--site-secondary); font-size: .9375rem; }
+.focus-quote {
+  max-width: 420px;
+  margin: 4px auto 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--site-panel);
+  text-align: center;
+}
+.focus-quote blockquote { margin: 0; font: 1.125rem/1.55 var(--site-serif); text-wrap: pretty; }
+.focus-quote blockquote[lang="en"] { font-family: Georgia, serif; }
+#focus-quote-translation { margin: 5px 0 0; font-size: .9rem; color: var(--site-secondary); }
+.focus-quote figcaption { margin: 6px 0 0; font-size: .8rem; }
+.focus-quote a { color: var(--site-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.focus-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.focus-page button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: 600 .9375rem/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.focus-page :is(button, input, select, a):focus-visible { outline: 2px solid var(--site-green); outline-offset: 3px; }
+.focus-page .focus-primary { color: white; background: var(--site-green); }
+.focus-page .focus-primary:hover { background: #17452f; }
+.focus-page .focus-secondary { color: var(--site-green); background: var(--site-green-tint); }
+.focus-page .focus-secondary:hover { border-color: var(--site-green); }
+.focus-records h2, .focus-records h3 { margin: 0; }
+.focus-records h2 { font-size: 1.3rem; }
+.focus-records h3 { font-size: 1rem; }
+.focus-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 25px; }
+.focus-totals div { padding: 10px 12px; background: var(--site-green-tint); border-radius: 8px; }
+.focus-totals dt { color: var(--site-secondary); font-size: .85rem; }
+.focus-totals dd { margin: 1px 0 0; font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 650; }
+#focus-history { list-style: none; margin: 0; padding: 0; }
+#focus-history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--site-line);
+}
+#focus-history li strong { display: block; overflow-wrap: anywhere; font-size: .95rem; }
+#focus-history li span { flex-shrink: 0; font-size: .9rem; }
+#focus-history time, .focus-storage-note, #focus-empty { color: var(--site-secondary); font-size: .875rem; }
+.focus-storage-note { margin: 16px 0 0; }
+#focus-more { margin-top: 12px; }
+.focus-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .focus-layout { width: calc(100% - 28px); margin-top: 22px; }
+  .focus-header { padding-inline: 14px; }
+  .focus-heading { margin-bottom: 14px; }
+  .focus-heading p { margin-top: 6px; }
+  .focus-page-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: var(--site-green-tint);
+  }
+  .focus-page-switch button { color: var(--site-green); background: transparent; }
+  .focus-page-switch button:focus-visible { outline-offset: -3px; }
+  .focus-page-switch button[aria-pressed="true"] { background: var(--site-green); color: white; }
+  .focus-panels {
+    grid-template-columns: repeat(2, 100%);
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .focus-panels::-webkit-scrollbar { display: none; }
+  .focus-panels > section { scroll-snap-align: start; }
+  .focus-dial { width: min(70vw, 224px); }
+}
