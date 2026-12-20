@@ -1,6 +1,5 @@
 {
-  "snapshot_at": "2026-11-24T01:25:17+08:00",
-  "coverage_note": "五个官方通知栏目当前列表页中可识别发布日期的 53 条记录；非全站全部部门或历史分页。类别按标题关键词归类。",
+  "snapshot_at": "2026-12-20T14:13:35+08:00",
   "sources": [
     {
       "department": "安徽农业大学",
@@ -8,7 +7,7 @@
     },
     {
       "department": "教务处",
-      "url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg/102.htm"
+      "url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
     },
     {
       "department": "农学院",
@@ -23,7 +22,296 @@
       "url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"
     }
   ],
+  "coverage_note": "保留 11 月 24 日历史记录，合并本次五个官方栏目列表并按原文地址去重。仅覆盖已采集记录，分类按标题归纳。",
   "items": [
+    {
+      "title": "2026-2027学年第一学期《计算思维与人工智能》期末考试安排",
+      "department": "教务处",
+      "date": "2026-12-18",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36981.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于举办2027年全国硕士研究生招生考试监考及考务培训会的通知",
+      "department": "教务处",
+      "date": "2026-12-17",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36971.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "2027年全国硕士研究生招生考试封楼通知",
+      "department": "教务处",
+      "date": "2026-12-17",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36961.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "安徽农业大学霍山路A102等19处房产出租专场延期公告",
+      "department": "安徽农业大学",
+      "date": "2026-12-16",
+      "category": "其他通知",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5772.htm",
+      "summary": "",
+      "source_url": "https://www.ahau.edu.cn/"
+    },
+    {
+      "title": "安徽农业大学原实业公司酒楼104号房产出租延期公告",
+      "department": "安徽农业大学",
+      "date": "2026-12-16",
+      "category": "其他通知",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5762.htm",
+      "summary": "",
+      "source_url": "https://www.ahau.edu.cn/"
+    },
+    {
+      "title": "安徽农业大学原实业公司大楼106号房产出租延期公告",
+      "department": "安徽农业大学",
+      "date": "2026-12-16",
+      "category": "其他通知",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5752.htm",
+      "summary": "",
+      "source_url": "https://www.ahau.edu.cn/"
+    },
+    {
+      "title": "2027年全国硕士研究生招生考试安徽农业大学考点考生注意事项",
+      "department": "教务处",
+      "date": "2026-12-16",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36951.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于农学院2026年“兴农杯”大学生课外学术科技作品竞赛 的公示",
+      "department": "农学院",
+      "date": "2026-12-16",
+      "category": "竞赛活动",
+      "url": "https://agri.ahau.edu.cn/info/1922/91992.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026-2027学年第一学期第十六周考试安排",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-16",
+      "category": "教学考试",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45361.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "2025级农学拔尖创新班选拔结果公示",
+      "department": "农学院",
+      "date": "2026-12-15",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91862.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "关于本科生学风建设校级特色文化宿舍2026-2027 学年申报立项工作的通知",
+      "department": "农学院",
+      "date": "2026-12-11",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91832.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "2026年下半年全国大学英语四、六级考试巡考组人员安排",
+      "department": "教务处",
+      "date": "2026-12-10",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36941.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于2026年下半年英语四六级考试监考、考务人员培训的通知",
+      "department": "教务处",
+      "date": "2026-12-10",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36931.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于教学楼封楼的通知",
+      "department": "教务处",
+      "date": "2026-12-10",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36921.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026-2027学年第一学期第十五周考试安排",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-10",
+      "category": "教学考试",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45241.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "关于2026-2027学年本科生转专业工作安排的通知",
+      "department": "教务处",
+      "date": "2026-12-09",
+      "category": "其他通知",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36911.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于推荐2027年“全国优秀共青团干部”候选人的公示",
+      "department": "人工智能学院",
+      "date": "2026-12-09",
+      "category": "其他通知",
+      "url": "https://xzxy.ahau.edu.cn/info/2351/58827.htm",
+      "summary": "",
+      "source_url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "关于科研项目经费外拨事项的公示",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-08",
+      "category": "其他通知",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45221.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "2026-2027学年第一学期《生物统计》期末考试安排",
+      "department": "教务处",
+      "date": "2026-12-04",
+      "category": "教学考试",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36871.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "关于办理本科生提前毕业和延长学习期限的通知",
+      "department": "教务处",
+      "date": "2026-12-04",
+      "category": "其他通知",
+      "url": "https://jwc.ahau.edu.cn/info/1881/36861.htm",
+      "summary": "",
+      "source_url": "https://jwc.ahau.edu.cn/xz/wzsy/tzgg.htm"
+    },
+    {
+      "title": "12月14日 机械与车辆工程学院“精匠讲堂”系列学术报告",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-03",
+      "category": "其他通知",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45101.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026-2027学年第一学期第十四周考试安排",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-03",
+      "category": "教学考试",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45071.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "安徽农业大学科技长廊东407等16处房产出租专场公告",
+      "department": "安徽农业大学",
+      "date": "2026-12-01",
+      "category": "其他通知",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5722.htm",
+      "summary": "",
+      "source_url": "https://www.ahau.edu.cn/"
+    },
+    {
+      "title": "安徽省2026年“1+5”农业科技创新联盟发展项目外拨经费公示",
+      "department": "农学院",
+      "date": "2026-12-01",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91662.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026年“优秀研究生”“优秀研究生干部”评选结果公示",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-12-01",
+      "category": "其他通知",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45031.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "12月04日机械与车辆工程学院“精匠讲堂”系列学术报告",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-11-30",
+      "category": "其他通知",
+      "url": "https://gxy.ahau.edu.cn/info/1143/45001.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "安徽农业大学人工智能学院2026年第二批研究生学位论文答辩安排公告",
+      "department": "人工智能学院",
+      "date": "2026-11-27",
+      "category": "其他通知",
+      "url": "https://xzxy.ahau.edu.cn/info/2351/58677.htm",
+      "summary": "",
+      "source_url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "2026年度安徽省玉米良种联合攻关项目外拨经费公示",
+      "department": "农学院",
+      "date": "2026-11-26",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91572.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026-2027学年第一学期第十三周考试安排",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-11-26",
+      "category": "教学考试",
+      "url": "https://gxy.ahau.edu.cn/info/1143/44971.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "农学院2026年度“优秀研究生”“优秀研究生干部”评选公示",
+      "department": "农学院",
+      "date": "2026-11-24",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91522.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "机械与车辆工程学院2026年“优秀研究生”“优秀研究生干部”评选测评实施细则",
+      "department": "机械与车辆工程学院（工学院）",
+      "date": "2026-11-24",
+      "category": "其他通知",
+      "url": "https://gxy.ahau.edu.cn/info/1143/44891.htm",
+      "summary": "",
+      "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "2026年度“优秀研究生”“优秀研究生干部”暨“安科生物奖学金”评选拟推荐人选公示",
+      "department": "人工智能学院",
+      "date": "2026-11-24",
+      "category": "奖助学金",
+      "url": "https://xzxy.ahau.edu.cn/info/2351/58517.htm",
+      "summary": "",
+      "source_url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"
+    },
     {
       "title": "机械与车辆工程学院2026年大学生职业规划大赛获奖名单",
       "department": "机械与车辆工程学院（工学院）",
@@ -34,13 +322,22 @@
       "source_url": "https://gxy.ahau.edu.cn/index/tzgg.htm"
     },
     {
-      "title": "安徽农业大学农学院2026年下半年研究生学位论文答辩安排汇总表",
-      "department": "农学院",
-      "date": "2026-11-20",
+      "title": "安徽农业大学霍山路A102等19处房产出租专场延期公告",
+      "department": "安徽农业大学",
+      "date": "2026-11-23",
       "category": "其他通知",
-      "url": "https://agri.ahau.edu.cn/info/1922/91452.htm",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5712.htm",
       "summary": "",
-      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+      "source_url": "https://www.ahau.edu.cn/"
+    },
+    {
+      "title": "安徽农业大学原实业公司酒楼104号房产出租延期公告",
+      "department": "安徽农业大学",
+      "date": "2026-11-23",
+      "category": "其他通知",
+      "url": "https://zcjy.ahau.edu.cn/info/1016/5702.htm",
+      "summary": "",
+      "source_url": "https://www.ahau.edu.cn/"
     },
     {
       "title": "机械与车辆工程学院关于开展2026年度“优秀研究生”“优秀研究生干部”暨“安科生物奖学金”评选工作的通知",
@@ -66,6 +363,24 @@
       "date": "2026-11-19",
       "category": "奖助学金",
       "url": "https://agri.ahau.edu.cn/info/1922/91492.htm",
+      "summary": "",
+      "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
+    },
+    {
+      "title": "关于开展安徽省2026年“高素质农民培育”农产品经纪人专题班集中培训的通知",
+      "department": "人工智能学院",
+      "date": "2026-11-19",
+      "category": "其他通知",
+      "url": "https://xzxy.ahau.edu.cn/info/2351/58747.htm",
+      "summary": "",
+      "source_url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"
+    },
+    {
+      "title": "安徽农业大学农学院2026年下半年研究生学位论文答辩安排汇总表",
+      "department": "农学院",
+      "date": "2026-11-16",
+      "category": "其他通知",
+      "url": "https://agri.ahau.edu.cn/info/1922/91452.htm",
       "summary": "",
       "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
     },
@@ -109,7 +424,7 @@
       "title": "关于2026年度农学院大学生暑期“三下乡”社会实践活动结项的公示",
       "department": "农学院",
       "date": "2026-11-12",
-      "category": "竞赛活动",
+      "category": "其他通知",
       "url": "https://agri.ahau.edu.cn/info/1922/91332.htm",
       "summary": "",
       "source_url": "https://agri.ahau.edu.cn/tzgg.htm"
@@ -334,7 +649,7 @@
       "title": "关于做好人工智能学院2027年推荐优秀应届本科毕业生免试攻读硕士研究生的通知",
       "department": "人工智能学院",
       "date": "2026-09-02",
-      "category": "教学考试",
+      "category": "其他通知",
       "url": "https://xzxy.ahau.edu.cn/info/2351/57297.htm",
       "summary": "",
       "source_url": "https://xzxy.ahau.edu.cn/index/tzgg.htm"

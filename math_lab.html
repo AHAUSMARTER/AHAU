@@ -1401,7 +1401,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/site-theme.css?v=1">
-</head>
+<link rel="stylesheet" href="journey.css"><script src="study_formula.js"></script></head>
 <body>
 
   <!-- 顶部导航栏 -->
@@ -1540,7 +1540,7 @@
             <span class="syntax-dot" id="syntaxDot"></span>
             <span class="syntax-text" id="syntaxText">表达式解析就绪</span>
           </div>
-          <div class="math-keypad" id="mathKeypad">
+          <div class="next-actions"><a href="diagnosis.html" id="backStudy">返回错题工坊</a><a href="courses.html?q=高数">高数资料</a></div><div class="math-keypad" id="mathKeypad">
             <button class="math-key" onclick="insertSymbol('sin(')">sin</button>
             <button class="math-key" onclick="insertSymbol('cos(')">cos</button>
             <button class="math-key" onclick="insertSymbol('tan(')">tan</button>
@@ -2224,7 +2224,7 @@
     }
 
     function updateIntegralCalculations() {
-      if (!MathState.compiledFn2D) return;
+      if (!MathState.compiledFn2D) {for(const id of ['valArea2D','valIntegral2D'])document.getElementById(id).textContent='待补全';return;}
       const paramVals = Object.keys(MathState.params2D).map(k => MathState.params2D[k]);
       const res = computeSimpson1D(MathState.compiledFn2D, MathState.integral2D.a, MathState.integral2D.b, paramVals);
       MathState.integral2D.val = res.integral;
@@ -2234,7 +2234,7 @@
     }
 
     function updateVolumeCalculations() {
-      if (!MathState.compiledFn3D) return;
+      if (!MathState.compiledFn3D) {for(const id of ['valIntegral3D','valVolume3D','statHudVol'])document.getElementById(id).textContent='待补全';return;}
       const paramVals = Object.keys(MathState.params3D).map(k => MathState.params3D[k]);
       const { x1, x2, y1, y2 } = MathState.volume3D;
       const res = computeSimpson2D(MathState.compiledFn3D, Math.min(x1, x2), Math.max(x1, x2), Math.min(y1, y2), Math.max(y1, y2), paramVals);
@@ -2275,6 +2275,9 @@
       const statusRow = document.getElementById('syntaxStatusRow');
       const statusText = document.getElementById('syntaxText');
 
+      const box=document.getElementById(is2D?'cardIntegral2D':'cardIntegral3D');
+      box.style.opacity=activeFn?'1':'.52';
+      document.querySelector('[onclick="exportCanvasImage()"]').disabled=!activeFn;
       if (statusRow && statusText) {
         if (activeFn !== null) {
           statusRow.className = 'syntax-status-row valid';
@@ -3372,11 +3375,23 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderPresetList();
       recompileAndRender();
+      const preset=new URLSearchParams(location.search).get('plot');
+      const plots={ratio:'(1-exp(sin(x)))/x',limit:'(sin(x)-x)/x^3',square:'x^2',sin:'sin(x)'};
+      const carried=StudyFormula.extract(new URLSearchParams(location.hash.slice(1)).get('expr')||'');
+      if(carried){
+        document.getElementById('formulaInput').value=carried;onFormulaChanged();
+        document.getElementById('formulaCardTitle').textContent='从错题带入的函数';
+      }else if(Object.hasOwn(plots,preset)){
+        document.getElementById('formulaInput').value=plots[preset];onFormulaChanged();
+        setPresetIntegralBounds(0.01,1);
+        document.getElementById('formulaCardTitle').textContent='从错题带入的函数';
+      }
       if (window.innerWidth <= 768) {
         setMobileLayoutMode('split');
       }
       resizeCanvas();
     });
   </script>
+<script>document.getElementById('backStudy').onclick=e=>{if(document.referrer.startsWith(new URL('diagnosis.html',location.href).href)){e.preventDefault();history.back()}}</script>
 </body>
 </html>

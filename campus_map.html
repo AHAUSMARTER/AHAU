@@ -6,12 +6,12 @@
   <meta name="color-scheme" content="light">
   <title>校园地图 · 安农智办</title>
   <link rel="stylesheet" href="campus_map.css?v=10">
-  <script src="campus_map.js?v=10" type="module"></script>
-</head>
+  <script src="campus_map.js?v=12" type="module"></script>
+<style>@media(max-width:650px){.map-column:has(#fit-route:not([hidden])) .locate-button{right:auto;left:12px;bottom:42px}}</style></head>
 <body>
   <header class="page-header">
     <a href="index.html" class="brand">安农智办 <span>/ 校园地图</span></a>
-    <a href="index.html" class="back-link">返回工作台</a>
+    <a class="back-link" href="vision.html">拍照识图</a><a href="index.html" class="back-link">返回工作台</a>
   </header>
   <main>
     <section class="map-column" aria-label="校园地图">
@@ -35,7 +35,7 @@
         </button>
       </div>
       <p id="location-status" class="location-status" role="status">点击“我的位置”，允许浏览器获取位置后显示蓝点。</p>
-      <p id="map-status" class="map-status" role="status">正在加载校园地图…</p>
+      <button type="button" id="fit-route" hidden style="margin-top:10px;color:#075d44;background:#ebf5ee;border:0;padding:9px 14px;border-radius:9px">查看全程</button><p id="map-status" class="map-status" role="status">正在加载校园地图…</p>
       <button id="retry-map" class="retry-map secondary" type="button" hidden>重试在线地图</button>
     </section>
 
@@ -49,6 +49,7 @@
         <button type="button" data-query="图书馆">图书馆</button><button type="button" data-query="勤学楼">勤学楼</button><button type="button" data-query="勤政楼">勤政楼</button><button type="button" data-query="学生公寓">宿舍</button>
       </div>
       <p id="search-status" class="hint" role="status">选择常用地点，或输入名称。</p>
+      <div id="local-results" class="results" aria-label="本地校园资料"></div>
       <div id="results" class="results" aria-label="校内地点查询结果"></div>
       <section class="route-box" aria-labelledby="route-title">
         <h2 id="route-title">步行路线</h2>

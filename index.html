@@ -2312,6 +2312,7 @@
           <div class="accordion-trigger-left"><div class="accordion-icon-wrap"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></div><span class="accordion-label">校园地图与导航</span></div>
         </a>
       </div>
+      <div class="sidebar-accordion-group"><a class="accordion-trigger-card" href="vision.html" style="color:inherit;text-decoration:none"><div class="accordion-trigger-left"><div class="accordion-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></div><span class="accordion-label">校园识图</span></div></a></div>
       <div class="sidebar-accordion-group" id="groupNotices">
         <a class="accordion-trigger-card" id="cardNotices" href="notices.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="检索学校及部门官方通知">
           <div class="accordion-trigger-left">
@@ -2355,7 +2356,7 @@
 
       <!-- 模块 5: 安农课程资料库 (历年期末真题与复习共享库) - 侧边栏独立入口 -->
       <div class="sidebar-accordion-group" id="groupCourseRepo">
-        <a class="accordion-trigger-card" id="cardCourseRepo" href="https://ahau-course.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="点击直达安徽农业大学课程资料共享计划 (历年期末真题与复习库)">
+        <a class="accordion-trigger-card" id="cardCourseRepo" href="courses.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="点击直达安徽农业大学课程资料共享计划 (历年期末真题与复习库)">
           <div class="accordion-trigger-left">
             <div class="accordion-icon-wrap">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2478,7 +2479,7 @@
   <script src="lib/marked.min.js"></script>
   <!-- 徽农智 · 安农智办 原创全栈智能体引擎 -->
   <script src="campus_model.js?v=school-v41-flash"></script>
-  <script src="anau_agent.js?v=lobby-glass-button"></script>
+  <link rel="stylesheet" href="journey.css"><script src="lib/vision/jsfeat-min.js"></script><script src="campus_vision.js"></script><script src="anau_agent.js?v=campus1220"></script>
   <script src="assets/particle-title.js?v=5" defer></script>
 
   <script>
@@ -2576,7 +2577,7 @@ function filterServices(query) {
 
     function openCourseRepoPage() {
       autoCloseSidebarOnMobile();
-      window.open('https://ahau-course.pages.dev/', '_blank');
+      window.open('courses.html', '_blank');
     }
 
     function openDiagnosisPage() {
@@ -2713,5 +2714,12 @@ function filterServices(query) {
     });
   </script>
 
+<script>
+window.addEventListener('load',()=>{
+ const q=new URLSearchParams(location.search);
+ if(q.has('jwxt'))openJwxtModal();
+ if(q.has('ask')){const el=document.getElementById('agentInputText');if(el){el.value=q.get('ask').slice(0,100);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()}}
+});
+</script>
 </body>
 </html>

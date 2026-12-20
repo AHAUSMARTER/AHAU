@@ -62,6 +62,7 @@ function updateControls() {
 }
 function clearRoute() {
   navigationReady = false;
+  $('fit-route').hidden = true;
   routeSequence++;
   walker?.clear();
   $('route-details').hidden = true;
@@ -111,21 +112,60 @@ function showResults(pois) {
   }
   if (markers.length) map.setFitView(markers, false, [32, 32, 32, 32], 18);
 }
+// 方位取自项目校园原图和大厅楼宇资料；本地资料不参与路线计算。
+const localPlaces = [
+  ['图书馆', '主校区原图中，图书馆位于智慧广场旁。', 'main', ['图书馆']],
+  ['勤学楼', '公共教学楼，位于校园东部教学区。', 'main', ['勤学楼']],
+  ['勤政楼', '行政办公楼，靠近长江西路南门。', 'main', ['勤政楼', '行政楼']],
+  ['博学楼', '位于主校区教学区，可打开校园方位图查看。', 'main', ['博学楼']],
+  ['智慧广场', '迎新活动场地，原图以橙色标出。', 'main', ['智慧广场']],
+  ['学生宿舍南区', '南区宿舍收录在主校区方位图中。', 'main', ['学生公寓', '宿舍', '南区']],
+  ['学生宿舍北区', '北区有独立的宿舍方位图。', 'north', ['学生公寓', '宿舍', '北区']]
+];
+function showLocalPlaces(query) {
+  const container = $('local-results');
+  container.replaceChildren();
+  const specificArea = query.includes('北区') ? '北区' : query.includes('南区') ? '南区' : '';
+  for (const [name, description, image, aliases] of localPlaces) {
+    if (!aliases.some(alias => query.includes(alias))) continue;
+    if (specificArea && name.startsWith('学生宿舍') && !name.endsWith(specificArea)) continue;
+    const card = document.createElement('article');
+    card.className = 'result';
+    const title = document.createElement('h3');
+    title.textContent = name;
+    const detail = document.createElement('p');
+    detail.textContent = '本地资料 · ' + description;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = image === 'north' ? '查看北区宿舍原图' : '查看主校区原图';
+    button.onclick = () => view(image);
+    card.append(title, detail, button);
+    container.append(card);
+  }
+}
 async function runSearch(value) {
-  if (!map) { status('search-status', '在线地图尚未就绪，可先查看校园原图。'); return; }
   const clean = value.trim().slice(0, 60);
   if (!clean) return;
   const sequence = ++searchSequence;
   $('keyword').value = clean;
-  status('search-status', '正在查询…');
+  showLocalPlaces(clean);
+  showResults([]);
+  if (!map) {
+    status('search-status', '在线地图尚未就绪，可查看校园原图。');
+    return;
+  }
+  status('search-status', '正在查询在线地点…');
   const query = clean.includes('安徽农业大学') ? clean.replace(/\s+/g, '') : `安徽农业大学${clean.replace(/在哪里|在哪儿|在哪|怎么走|怎么去|请问|我要去|我想去|[？?。]/g, '').replace(/\s+/g, '')}`;
   try {
     const params = new URLSearchParams({keywords: query, city: '340100', citylimit: 'true',
       offset: '20', page: '1', output: 'json', s: 'rsv3', platform: 'JS'});
     const response = await fetch(PROXY + '/_AMapService/v3/place/text?' + params, {
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(22000)
     });
-    if (!response.ok) throw new Error('地点查询暂时不可用，请稍后重试。');
+    if (!response.ok) {
+      const failure = await response.json().catch(() => ({}));
+      throw new Error(failure.error || '在线地点查询暂时不可用，请稍后重试。');
+    }
     const data = await response.json();
     if (data.status !== '1') throw new Error('地点查询失败，请稍后重试。');
     const candidates = (data.pois || []).flatMap(poi => {
@@ -137,11 +177,10 @@ async function runSearch(value) {
     const pois = candidates.filter(p => p.location && inCampus(p.location, rings));
     showResults(pois);
     status('search-status', pois.length ? `${pois.length} 个校内地点 · 高德地图` : '未找到校内地点，请换一个名称或查看原图。');
-    view('live');
   } catch (error) {
     if (sequence !== searchSequence) return;
     showResults([]);
-    status('search-status', error.message);
+    status('search-status', error.name === 'TimeoutError' ? '在线地点查询超时，可重试或查看校园原图。' : error.message);
   }
 }
 $('search-form').onsubmit = event => { event.preventDefault(); runSearch($('keyword').value); };
@@ -241,7 +280,18 @@ $('plan').onclick = async () => {
       walker.clear();
       throw new Error('这条路线经过校外，暂不提供。请查看校园原图或更换起终点。');
     }
+    markers.forEach(marker=>marker.setMap(null)); markers=[];
+    const path = [start.position,...points,end.position];
+    const extent = new AMap.Polyline({path});
+    const fit = () => {
+      if(!navigationReady)return;
+      view('live');
+      map.setFitView([extent],true,[48,42,72,42],18);
+    };
     navigationReady = true;
+    $('fit-route').onclick=fit;
+    $('fit-route').hidden=false;
+    requestAnimationFrame(fit);
     const distance = route.distance >= 1000 ? `${(route.distance/1000).toFixed(1)} 公里` : `${Math.round(route.distance)} 米`;
     status('route-status', `${distance} · 约 ${Math.max(1, Math.ceil(route.time/60))} 分钟`);
     $('route-details').hidden = false;
@@ -291,7 +341,7 @@ async function boot() {
       script.onerror = () => reject(new Error('地图加载失败'));
       document.head.append(script);
     }));
-    map = new AMap.Map('map', { center: CENTER, zoom: 16.5, zooms: [16, 20],
+    map = new AMap.Map('map', { center: CENTER, zoom: 16.5, zooms: [14, 20],
       viewMode: '2D', mask: rings, showLabel: true, labelzIndex: 100,
       features: ['bg', 'road', 'building', 'point']
     });
@@ -310,12 +360,14 @@ async function boot() {
     updateControls();
     status('map-status', '仅展示校园范围，校外地图已隐藏。');
     const initialQuery = new URLSearchParams(location.search).get('q');
-    if (initialQuery) runSearch(initialQuery);
+    if (initialQuery && !searchSequence) runSearch(initialQuery);
   } catch (error) {
     status('map-status', `${error.message}。可先查看校园原图。`);
     $('retry-map').hidden = false;
     status('location-status', '在线地图未就绪，暂不能定位。');
-    view('main');
+    if ($('map-view').value === 'live') view('main');
+    const initialQuery = new URLSearchParams(location.search).get('q');
+    if (initialQuery && !searchSequence) runSearch(initialQuery);
   }
 }
 $('retry-map').onclick = () => location.reload();

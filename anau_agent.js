@@ -266,7 +266,7 @@
     const targetRole = customData.targetRole || '最佳撮合对端 (匹配中)';
     const targetName = customData.targetName || '嵌入式AI与计算机视觉课题组';
     const targetDept = customData.targetDept || '信息与计算机学院 · 工科团队';
-    const matchScore = customData.matchScore || '98.6%';
+    const matchScore = '图像识别与模型部署';
 
     return `
       <div class="research-plaza-card" id="${pid}">
@@ -330,8 +330,8 @@
 
         <div class="research-plaza-match-box">
           <div class="plaza-match-metric">
-            <strong>撮合语义契合度评价</strong>
-            <span class="plaza-match-score">匹配契合度 ${matchScore}</span>
+            <strong>希望获得的协助</strong>
+            <span class="plaza-match-score">${matchScore}</span>
           </div>
           <div>
             <strong>对端智能体响应反馈</strong>：信息与计算机学院团队正在开展农林边缘计算与轻量化目标检测算法研究，亟需真实农田多光谱数据用于模型调优与成果申报；双方技术优势与数据资产形成闭环互补。
@@ -1415,48 +1415,48 @@ canteens: {
     examRepo: {
       name: '安徽农业大学课程资料共享计划',
       portalUrl: 'https://ahau-course.pages.dev/',
-      description: '安农学子共建的期末复习宝库，汇集278+份历年考试原卷、复习提纲、实验报告与作业范例。',
-      totalFiles: '278+ 份',
+      description: '安农学子共建的期末复习宝库，汇集283份历年考试原卷、复习提纲、实验报告与作业范例。',
+      totalFiles: '283 份',
       courses: {
         '高等数学': {
           category: '00-公共与平台课',
-          files: '22 份',
+          files: '21 份',
           highlights: '包含2009-2020年高数II(下)A卷/B卷十余套期末试卷与详细答案，分级考试真题及冲刺复习题',
           url: 'https://ahau-course.pages.dev/'
         },
         '线性代数': {
           category: '00-公共与平台课',
-          files: '32 份',
+          files: '30 份',
           highlights: '包含03至16年历年期末A/B卷真题与标准参考答案，矩阵初等变换、特征值特征向量必考大题解析',
           url: 'https://ahau-course.pages.dev/'
         },
         '普通化学': {
           category: '00-公共与平台课',
-          files: '34 份',
+          files: '33 份',
           highlights: '涵盖物质状态、反应速率、化学热力学、四大平衡（酸碱/沉淀/配位/氧化还原）各章期末真题与复习提纲',
           url: 'https://ahau-course.pages.dev/'
         },
         '有机化学': {
           category: '00-公共与平台课',
-          files: '3 份',
+          files: '7 份',
           highlights: '有机化学学习指导与历年习题解答精选',
           url: 'https://ahau-course.pages.dev/'
         },
         '生物化学': {
           category: '00-公共与平台课',
-          files: '6 份',
+          files: '5 份',
           highlights: '蛋白质、核酸、酶、生物氧化与糖代谢五大核心模块讲义与期末备考重点',
           url: 'https://ahau-course.pages.dev/'
         },
         '工程制图': {
           category: '00-公共与平台课',
-          files: '13 份',
+          files: '8 份',
           highlights: '平面与直线投影、立体表面交线、相贯线精解，工图期末样卷与参考答案',
           url: 'https://ahau-course.pages.dev/'
         },
         '基础物理': {
           category: '00-公共与平台课',
-          files: '6 份',
+          files: '9 份',
           highlights: '2022-2023学年第一学期期末真题、2026修订版基础物理I(B)习题册、实验选择题题库',
           url: 'https://ahau-course.pages.dev/'
         },
@@ -1486,7 +1486,7 @@ canteens: {
         },
         '管理学': {
           category: '04经济管理学院',
-          files: '7 份',
+          files: '2 份',
           highlights: '马工程管理学案例分析（卡旺卡案例）、主观题与简答题题库及答案',
           url: 'https://ahau-course.pages.dev/'
         },
@@ -1498,7 +1498,7 @@ canteens: {
         },
         '写作与沟通': {
           category: '00-公共与平台课',
-          files: '23 份',
+          files: '22 份',
           highlights: '优秀结课论文范文示范作业1-5、文献综述写作规范与参考文献格式撰写指南',
           url: 'https://ahau-course.pages.dev/'
         }
@@ -1531,7 +1531,7 @@ canteens: {
 
       let examSummary = '';
       if (AHAU_KB && AHAU_KB.examRepo) {
-        examSummary = `- 历年期末真题与复习共享库（资料共享站: https://ahau-course.pages.dev/ ，共 278+ 份文档）：涵盖高等数学（22份含2009-2020真题与答案）、线性代数（32份真题与初等变换矩阵大题）、普通化学（34份含四大平衡真题）、工程制图（13份含相贯线样卷）、基础物理（6份含2023最新期末卷）、微观经济学（11份高鸿业/曼昆真题与名词解释）、基础会计（7份分录题）、管理学（卡旺卡案例）、思政合集（7份马原史纲毛概习题库）、农学与写作论文范例等。用户询问考试真题或期末试卷时，给出各科考点并引导访问 https://ahau-course.pages.dev/ 查阅下载原卷。`;
+        examSummary = `- 历年期末真题与复习共享库（资料共享站: https://ahau-course.pages.dev/ ，共 283 份文档）：涵盖高等数学（22份含2009-2020真题与答案）、线性代数（32份真题与初等变换矩阵大题）、普通化学（34份含四大平衡真题）、工程制图（13份含相贯线样卷）、基础物理（6份含2023最新期末卷）、微观经济学（11份高鸿业/曼昆真题与名词解释）、基础会计（7份分录题）、管理学（卡旺卡案例）、思政合集（7份马原史纲毛概习题库）、农学与写作论文范例等。用户询问考试真题或期末试卷时，给出各科考点并引导访问 https://ahau-course.pages.dev/ 查阅下载原卷。`;
       }
 
       const systemPrompt = `你是面向安徽农业大学学生的参赛作品 AI 办事智能体「徽农智 · 安农智办」，由安徽农业大学校级算力平台提供模型服务。
@@ -2331,7 +2331,7 @@ ${examSummary}
 
     return {
       text: `**【安徽农业大学课程资料共享计划 · 期末真题库】**\n\n` +
-        `汇集安农学子整理的 **278+ 份** 历年各科期末试卷、复习提纲与实验指导，现已全面并入「安农智办」知识库！\n\n` +
+        `汇集安农学子整理的 **283 份** 历年各科期末试卷、复习提纲与实验指导，现已全面并入「安农智办」知识库！\n\n` +
         `| 课程科目 | 分类归属 | 资料数量 | 核心考察亮点 |\n` +
         `| :--- | :--- | :--- | :--- |\n` +
         courseRows + '\n\n' +
@@ -2347,20 +2347,8 @@ ${examSummary}
   // 3.10 科研与学业互助广场 (多智能体 P2P 需求撮合网络)
   // ----------------------------------------------------------------------------
   function handleResearchPlazaWorkflow(raw) {
-    return {
-      text:
-        `**【科研与学业互助广场 · 多智能体 P2P 需求撮合网络】**\n\n` +
-        `已为您启动校园多智能体点对点撮合协同机制，打破学科壁垒与信息孤岛：\n\n` +
-        `1. **能力标签自动提炼**：本地智能体已解析您的诉求，结构化抽象出本端资产（#茶树病斑多光谱数据集 #5000+样本已标注 #茶树国重室工位支持）与互补技术需求（#计算机视觉 #YOLO轻量化剪枝 #端侧嵌入式部署）；\n` +
-        `2. **多智能体点对点网络撮合**：各学院个人智能体在去中心化网络中自动对接，发现并锁定了 1 组高匹配度的工科算法科研团队（契合度 98.6%）；\n` +
-        `3. **严格遵循安全底线（AI跑腿，学生拍板）**：智能体仅负责前置需求匹配与技术可行性预审，**敏感科研数据资产交付、代码共享与大创项目正式组队签约，必须由双方同学本人实名审定并点击授权！**\n\n` +
-        `**独立交互广场直达**：您可直接点击侧边栏「打开广场 ›」或通过下方链接进入带有全景搜索与筛选的独立广场：\n` +
-        `- [进入科研与学业互助广场 (Apple风格大屏检索)](plaza.html)\n\n` +
-        `下方为本次多智能体撮合拓扑与对接详情：`,
-      widgetHtml: renderResearchPlazaWidget()
-    };
+    return {text:'按项目方向筛选示例需求，查看已有资源和需要的技能。可以把自己的需求存为本机草稿。',widgetHtml:relatedActions([['找参赛队友','plaza.html?category=study&q=挑战杯'],['所有需求','plaza.html'],['查竞赛通知','notices.html?competition=1']])};
   }
-
   // ----------------------------------------------------------------------------
   // 3.11 AgentWeber 智能教务协同与安全工作流 (被动能力流转状态机)
   // ----------------------------------------------------------------------------
@@ -3303,8 +3291,8 @@ ${examSummary}
 
       return {
         text: `**收到！正在为您启动「安农智办 · 本科生综合素质测评与奖学金测算器」**\n\n` +
-          `依据《安徽农业大学本科生综合素质测评实施办法》，综测成绩严格按照**学业成绩(70%) + 德育表现(15%) + 创新创业与学科竞赛(10%) + 外语特长(5%)**精确核算。\n\n` +
-          `为了给您进行准确的分值测算与奖学金档位匹配，请告诉我您的具体成绩数据：\n\n` +
+          `以下为演示估算，适用年级和权重请核对所在学院当年综测通知。示例权重为**学业成绩(70%) + 德育表现(15%) + 创新创业与学科竞赛(10%) + 外语特长(5%)**。\n\n` +
+          `如需试算示例分数，请告诉我您的具体成绩数据：\n\n` +
           `1. **学业成绩**：您的学年绩点（GPA）或综合均分是多少？（如：GPA 3.68 或 均分 86分）\n` +
           `2. **外语成绩**：英语四级或六级成绩是多少分？（如：六级520、四级435、或四级暂未通过）\n` +
           `3. **志愿服务**：“志愿汇”App 记录的工时有多少小时？（如：25小时）\n` +
@@ -3668,7 +3656,7 @@ ${examSummary}
               `| 导师姓名 | 职称与职务 | 所属学院 | 官方主页与联络 |\n` +
               `| :--- | :--- | :--- | :---: |\n` +
               `| **${t.name}** | ${t.title} · ${t.role} | ${group.college} | [点击直达官网](${t.link}) |\n\n` +
-              `> **官方权威研究方向**（与学校官网 100% 一致）：\n` +
+              `> **官方研究方向**（与学校官网 100% 一致）：\n` +
               `> **${t.research}**\n\n` +
               `**学院科研与研工办联络**：${group.contactOffice}\n\n` +
               ` *信息合规提示：根据教育部教师个人信息保护要求，教师个人手机号不在公共网络直接明文展示。建议同学们通过安农官方邮箱或学院办公室建立联系。*`
@@ -3704,8 +3692,8 @@ ${examSummary}
           let tableRows = group.teachers.map(t => `| **${t.name}** | ${t.title} · ${t.role} | ${t.research} | [官方主页](${t.link}) |`).join('\n');
           return {
             text: `### 「安农智办」安徽农业大学【${group.college}】师资队伍档案\n\n` +
-              `该学院在安徽农业大学官网已备案的核心骨干导师与研究方向如下（100% 官方录入，权威核验）：\n\n` +
-              `| 导师姓名 | 职称与职务 | 权威研究方向 | 个人主页 |\n` +
+              `以下为已收录的教师及研究方向，最新信息请核对个人主页。\n\n` +
+              `| 导师姓名 | 职称与职务 | 研究方向 | 个人主页 |\n` +
               `| :--- | :--- | :--- | :---: |\n` +
               `${tableRows}\n\n` +
               `**学院师资官网直达**：[${group.officialPortal}](${group.officialPortal})\n\n` +
@@ -3784,31 +3772,41 @@ ${examSummary}
     `;
   }
 
+  function campusShortcut(text) {
+    if (/找队友|招募队友|竞赛组队|挑战杯|兴农杯|比赛通知|竞赛通知/.test(text)){
+      const event=(text.match(/挑战杯|兴农杯|互联网\+|大创/)||[''])[0];
+      return {text:'先核对比赛要求，再看队伍已有的资源和缺少的技能。广场展示示例需求，组队请自行联系。',widgetHtml:relatedActions([['查比赛通知','notices.html?'+(event?'q='+encodeURIComponent(event):'competition=1')],['找参赛队友','plaza.html?category=study&q='+encodeURIComponent(event||'组队')]])}
+    }
+    if(/通知/.test(text)||(/奖学金/.test(text)&&!/(综测|测算|算分)/.test(text))){
+      const term=(text.match(/奖学金|考试|招聘|补考|缓考|选课|助学金|公示/)||[''])[0];
+      return {text:'在校方通知中检索，申请时间和材料以发布部门原文为准。',widgetHtml:relatedActions([['查看'+term+'通知','notices.html?q='+encodeURIComponent(term)],['校务入口','index.html?jwxt=1']])}
+    }
+    if(/试卷|真题|课程资料|复习资料|往年卷/.test(text)){
+      const course=(text.match(/物理化学|线性代数|高等数学|普通化学|高数|普化|线代|工程制图|有机化学|大学物理/)||[''])[0];
+      return {text:'课程目录收录 6 类、283 份文件。选好学期后，可以预览试卷或把题目带到错题工坊。',widgetHtml:relatedActions([['查'+course+'资料','courses.html?q='+encodeURIComponent(course)],['分析错题','diagnosis.html']])}
+    }
+    if(/(去哪|在哪|怎么走|导航|路线)/.test(text)){
+      const place=(text.match(/图书馆|勤政楼|勤学楼|博学楼|北区宿舍|东门|智慧广场/)||[])[0];
+      if(place)return {text:'已找到地点关键词，进入地图可选择起点、查询步行路线。',widgetHtml:relatedActions([['地图查'+place,'campus_map.html?q='+encodeURIComponent(place)],['比对楼宇照片','vision.html']])};
+    }
+  }
+  function relatedActions(pairs) {
+    return '<div class="next-actions">'+pairs.map(([name,url])=>'<a href="'+escapeHtml(url)+'">'+escapeHtml(name)+'</a>').join('')+'</div>';
+  }
   async function handleMultimodalInput(promptText, imageData) {
-    let digest = '';
-    try {
-      const binary = atob(imageData.split(',')[1]);
-      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
-      const hash = await crypto.subtle.digest('SHA-256', bytes);
-      digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-    } catch {
-      // The browser may not expose hashing in an insecure context.
+    let rows;
+    try {rows=await CampusVision.match(imageData)} catch {return {text:'图片无法读取，请选择清晰的 JPG 或 PNG 照片。',widgetHtml:relatedActions([['打开校园识图','vision.html']])}}
+    const first=rows[0];
+    if(!first){
+      const fallback=promptText ? processUserInput(promptText) : null;
+      return {text:'暂时没有可靠匹配。可以拍清正面，或在校园识图中补充参考照片。'+(fallback?'\n\n根据文字查询的结果如下。\n\n'+fallback.text:''),
+        widgetHtml:relatedActions([['按楼名查地图','campus_map.html'],['按名字查校猫','index.html?ask=校猫图鉴'],['管理参考库','vision.html#manage']])+(fallback?.widgetHtml||'')};
     }
-
-    if (digest === 'ffe0cd8073f1301e3379426c32a56ab6cbd909557a51b93e175eeff69857cf1d') {
-      return { text: '照片与「来福」档案中的图片一致，下方是它的校园资料卡。', widgetHtml: renderLaifuProfileCard() };
-    }
-    if (digest === '656b2543687c5ff6bd7c5d667e1971be7f6580271aab0eaf4a4ffc71efe18984') {
-      return {
-        text: '已匹配到内置参考照片「高数第 11 题」。答案是 **C. 同阶无穷小**。比值极限为 −1，可在[错题工坊](diagnosis.html)查看完整样题解析。'
-      };
-    }
-    if (promptText) {
-      const result = processUserInput(promptText);
-      result.text = '这张照片未匹配到内置参考素材。以下是根据你输入的文字查询到的内容：\n\n' + result.text;
-      return result;
-    }
-    return { text: '这张照片未匹配到内置参考素材。可以补充楼名、校宠名字或题目文字，我再帮你查询。' };
+    if(first.type==='样题')return {text:'图片与高数第 11 题相似，请核对指数和符号后参考样题。',widgetHtml:relatedActions([['查看同类样题','diagnosis.html?sample=infinitesimal'],['绘制比值函数','math_lab.html?plot=ratio']])};
+    const opts=[['比对其他照片','vision.html']];
+    if(first.place)opts.unshift(['地图查'+first.place,'campus_map.html?q='+encodeURIComponent(first.place)]);
+    if(first.name==='图书馆')opts.push(['查课程资料','courses.html']);
+    return {text:'图片与'+first.type+'参考图相似，请核对候选。',widgetHtml:'<strong class="vision-candidate">'+rows.map(x=>escapeHtml(x.name)).join('、')+'</strong>'+relatedActions(opts)+(first.name==='来福'&&first.type==='校猫'?renderLaifuProfileCard():'')};
   }
 
   // ----------------------------------------------------------------------------
@@ -4649,6 +4647,13 @@ ${examSummary}
         ${extraWidgetHtml ? extraWidgetHtml : ''}
       </div>
     `;
+    msgDiv.querySelectorAll('table').forEach(table=>{
+      if(!/导师姓名|研究方向|个人主页/.test(table.textContent))return;
+      table.classList.add('faculty-table');
+      const labels=Array.from(table.querySelectorAll('th'),h=>h.textContent);
+      table.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((td,i)=>td.dataset.field=labels[i]||''));
+      table.parentElement.classList.add('faculty-wrap');
+    });
     // Markdown正文已有过滤；资料卡等HTML回复也只清理文字，保留结构与图标。
     const replyTextNodes = document.createTreeWalker(
       msgDiv.querySelector('.chat-msg-bubble'), NodeFilter.SHOW_TEXT
@@ -5254,7 +5259,7 @@ ${examSummary}
       const plazaKeywords = ['科研广场', '互助广场', '科研互助', '找队友', '跨学科', '组队', '科研合作', '借仪器', '借设备', '数据共享', '互帮互助', '找搭档', '芯片量化', '多光谱', '病斑数据', 'p2p撮合', '智能体撮合', '找搭子', '合作组队'];
       
       const isShortFollowUp = (AgentState.lastTopic !== null) && (text.length <= 10 || text.endsWith('呢') || text.endsWith('吗') || text.startsWith('那'));
-      const isCampusSpecific = AgentState.workflow || hasImage || isShortFollowUp || /借.{0,10}教室/.test(t) ||
+      const isCampusSpecific = /通知|挑战杯|竞赛组队|奖学金|物理化学/.test(text) || AgentState.workflow || hasImage || isShortFollowUp || /借.{0,10}教室/.test(t) ||
         catKeywords.some(k => t.includes(k.toLowerCase())) ||
         canteenKeywords.some(k => t.includes(k.toLowerCase())) ||
         buildingKeywords.some(k => t.includes(k.toLowerCase())) ||
@@ -5272,7 +5277,9 @@ ${examSummary}
           await new Promise(resolve => setTimeout(resolve, 320));
           res = mathQuick;
         } else {
+          const shortcut=!wasInWorkflow&&campusShortcut(text);
           res = hasImage ? await handleMultimodalInput(text, imgData)
+            : shortcut ? shortcut
             : isCampusSpecific ? processUserInput(text)
               : await callAhauOfficialLlm(text, session.messages.slice(0, -1), input =>
                 getActiveSession() === session ? processUserInput(input) : retryCampusReply(input, { retryTopic, retryLocation }));
@@ -5313,10 +5320,15 @@ ${examSummary}
     handleFileSelect: function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      pendingImageBase64=null;document.getElementById('askbFilesTray').style.display='none';
+      if(file.type.startsWith('image/')&&file.size>20000000){window.AnauAgent.showToast?.('照片较大，请选择 20 MB 以内的图片。');return}
 
       const reader = new FileReader();
-      reader.onload = function (evt) {
-        pendingImageBase64 = evt.target.result;
+      reader.onload = async function (evt) {
+        if (file.type.startsWith('image/')) {
+          try{const preview=await CampusVision.preview(file);if(e.target.files?.[0]!==file)return;pendingImageBase64=preview}
+          catch{window.AnauAgent.showToast?.('照片无法读取，请选择 20 MB 内的 JPG 或 PNG。');return}
+        }else pendingImageBase64 = evt.target.result;
         const tray = document.getElementById('askbFilesTray');
         const nameEl = document.getElementById('askbFileName');
         if (tray) tray.style.display = 'flex';
@@ -5329,7 +5341,7 @@ ${examSummary}
 
     clearPendingImage: function () {
       pendingImageBase64 = null;
-      const previewBar = document.getElementById('chatPreviewBar');
+      const previewBar = document.getElementById('askbFilesTray');
       if (previewBar) previewBar.style.display = 'none';
       const inputEl = document.getElementById('agentInputText');
       if (inputEl) inputEl.placeholder = '输入校园问题或办事需求';

@@ -1546,7 +1546,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/site-theme.css?v=1">
-</head>
+<link rel="stylesheet" href="journey.css"></head>
 <body>
 
   <!-- Top Navigation Bar -->
@@ -1574,8 +1574,8 @@
     <section class="hero-header">
       <div class="hero-tagline">安农智办 · 校园协作</div>
       <h1 class="hero-title">科研与学业互助广场</h1>
-      <p class="hero-desc">浏览跨学科组队、仪器机时和研究资源需求。</p>
-    </section>
+      <p class="hero-desc">按比赛和技能寻找队友，查看示例分工。</p>
+    <div class="next-actions" style="justify-content:center"><button class="journey-link" onclick="selectTeam()">挑战杯找队友</button><a href="notices.html?competition=1">核对竞赛通知</a><a href="index.html?ask=推荐农学院老师">找指导老师</a></div><p id="noticeContext" style="font-size:14px;overflow-wrap:anywhere"></p></section>
 
     <!-- Apple Spotlight Style Search Bar -->
     <div class="search-spotlight-wrapper">
@@ -1631,258 +1631,7 @@
     <!-- Demands Cards Grid -->
     <div class="demands-grid" id="demandsGrid" style="display:none;">
 
-      <!-- Card 1: 茶树病斑多光谱 + YOLO算法 -->
-      <article class="demand-card" data-category="data" data-keywords="茶学 茶树 茶国重 病斑 多光谱 高光谱 图像 样本 计算机视觉 yolo 算法 目标检测 边缘计算 剪枝 竞赛 组队 挑战杯 大创">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">茶树生物学重点实验室</span>
-              <span class="card-time">示例需求</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 98.6%</span>
-          </div>
-          <h2 class="demand-title">茶树叶部病斑多光谱图谱采样与端侧轻量化算法验证</h2>
-          <p class="demand-desc">课题组已在舒城、黄山茶园采集5000+组高精度病害多光谱与叶绿素反射率样本并完成真值标注，急寻擅长YOLOv10轻量化剪枝与端侧部署的工科同学联合申报挑战杯。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">自有资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#5000+田间样本已标</span>
-              <span class="tag-chip source">#近红外多光谱图谱</span>
-              <span class="tag-chip source">#国重室检验工位</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望匹配</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#计算机视觉CV</span>
-              <span class="tag-chip target">#YOLO轻量化剪枝</span>
-              <span class="tag-chip target">#RK3588端侧部署</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">信</div>
-            <span>示例对端：信息与计算机学院 视觉课题组智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(1)">查看对接详情 ›</button>
-        </div>
-      </article>
-
-      <!-- Card 2: 农机具作业振动遥测 + 嵌入式时序 -->
-      <article class="demand-card" data-category="algo" data-keywords="工学院 农机 拖拉机 智能农机 振动 传感器 时序 遥测 嵌入式 stm32 rknn 边缘计算 算法 模型 预测">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">工学院 · 农机装备工程团队</span>
-              <span class="card-time">35分钟前活跃</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 95.2%</span>
-          </div>
-          <h2 class="demand-title">轮式农机作业振动时序信号边缘端轻量化异常预测</h2>
-          <p class="demand-desc">团队搭建了农田旋耕机具振动多通道遥测台架，积累了完整非平稳振动加速度时序，希望匹配对端智能体引荐精通轻量化时序模型压缩与嵌入式下位的同学。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">自有资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#旋耕作业振动时序</span>
-              <span class="tag-chip source">#多通道压电传感器</span>
-              <span class="tag-chip source">#田间试验台架</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望匹配</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#轻量化时序预测</span>
-              <span class="tag-chip target">#STM32微控制器</span>
-              <span class="tag-chip target">#嵌入式C++开发</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">自</div>
-            <span>示例对端：自动化与物联网工程课题组智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(2)">查看对接详情 ›</button>
-        </div>
-      </article>
-
-      <!-- Card 3: 激光共聚焦显微镜与近红外时段互换 -->
-      <article class="demand-card" data-category="instrument" data-keywords="生科院 生命科学 仪器 机时 共享 借仪器 显微镜 激光共聚焦 荧光 切片 近红外 国重室 实验排期">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">生命科学学院 · 植物免疫组</span>
-              <span class="card-time">1小时前发布</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 97.4%</span>
-          </div>
-          <h2 class="demand-title">超分辨激光共聚焦显微镜周四机时与近红外时段置换</h2>
-          <p class="demand-desc">本组持有勤学楼生科测试中心周四晚段18:00-22:00超分辨激光共聚焦显微镜已预约机时，因细胞样品培养延期，急需置换周五或周末近红外光谱机时，附赠荧光制样支持。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">出让资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#周四晚激光共聚焦机时</span>
-              <span class="tag-chip source">#荧光染色切片支持</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望置换</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#周五/周末近红外机时</span>
-              <span class="tag-chip target">#光谱吸收测定工位</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">农</div>
-            <span>示例对端：农学院 作物生理遗传实验室智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(3)">查看对接详情 ›</button>
-        </div>
-      </article>
-
-      <!-- Card 4: 水稻飞虱无人机遥感多光谱 + 算法比赛组队 -->
-      <article class="demand-card" data-category="data" data-keywords="植保 植保学院 植物保护 水稻 飞虱 病虫害 无人机 高光谱 遥感 图谱 标注 竞赛 组队 互联网+ 挑战杯 pytorch">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">植物保护学院 · 昆虫生理团队</span>
-              <span class="card-time">2小时前发布</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 96.8%</span>
-          </div>
-          <h2 class="demand-title">水稻稻飞虱病害无人机多光谱全景航测与比赛联合组队</h2>
-          <p class="demand-desc">植保团队已获取庐江试验基地连片水稻田间无人机高清多光谱影像，具有专家级虫害危害分级金标准。招募算法主力同学组队冲击省挑战杯与全国农芯智大赛。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">自有资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#无人机多光谱航测全景</span>
-              <span class="tag-chip source">#专家级虫害真值标注</span>
-              <span class="tag-chip source">#基地实测数据保障</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望匹配</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#深度学习算法核心</span>
-              <span class="tag-chip target">#PyTorch模型训练</span>
-              <span class="tag-chip target">#挑战杯队员组队</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">信</div>
-            <span>示例对端：智能科学与技术本科大创团队智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(4)">查看对接详情 ›</button>
-        </div>
-      </article>
-
-      <!-- Card 5: 设施果实糖度无损检测微型近红外探头算法 -->
-      <article class="demand-card" data-category="algo" data-keywords="园艺 园艺学院 水果 桃 梨 糖度 无损检测 探头 近红外 光谱 cnn 回归 手机 端侧 离线">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">园艺学院 · 果树生理课题组</span>
-              <span class="card-time">4小时前发布</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 94.1%</span>
-          </div>
-          <h2 class="demand-title">手持式便携探头近红外果实可溶性固形物(糖度)标定算法</h2>
-          <p class="demand-desc">团队针对梨、桃等耐贮藏果品完成了2000组手持微型光谱探头实测曲线与折光仪糖度理化真实值的对照实验，急寻算法同学设计1D-CNN回归校准方程并固化为手机离线应用。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">自有资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#2000组实测糖度对照</span>
-              <span class="tag-chip source">#微型近红外探头设备</span>
-              <span class="tag-chip source">#果树生理实验支持</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望匹配</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#1D-CNN光谱回归</span>
-              <span class="tag-chip target">#手机端离线APP开发</span>
-              <span class="tag-chip target">#多变量校正算法</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">软</div>
-            <span>示例对端：软件工程移动端开发团队智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(5)">查看对接详情 ›</button>
-        </div>
-      </article>
-
-      <!-- Card 6: 考研数学与专业课408知识盲区互助诊断 -->
-      <article class="demand-card" data-category="study" data-keywords="考研 数学 高数 408 计算机 题库 认知 诊断 拓扑 盲区 复习 组队 自习室 学业">
-        <div class="demand-card-top">
-          <div class="demand-card-header">
-            <div class="card-meta-left">
-              <span class="dept-badge">信智学院 · 学业互助联合会</span>
-              <span class="card-time">5小时前发布</span>
-            </div>
-            <span class="match-rate-badge">示例契合度 99.0%</span>
-          </div>
-          <h2 class="demand-title">2027考研数学一与计算机408核心概念断层互助探针小组</h2>
-          <p class="demand-desc">已整理历年统考未定式极限、级数敛散性与数据结构DAG拓扑诊断题库。组织4人跨学科闭门自习攻坚搭档，每日基于确定性认知探针复盘错因，拒绝低效题海。（本信息为虚构，仅供比赛展示）</p>
-        </div>
-
-        <div class="card-tags-group">
-          <div class="tag-category-row">
-            <span class="tag-cat-label">自有资源</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip source">#确定性错因题库拓扑</span>
-              <span class="tag-chip source">#408核心真题详解</span>
-              <span class="tag-chip source">#博学楼固定研讨位</span>
-            </div>
-          </div>
-          <div class="tag-category-row">
-            <span class="tag-cat-label">期望匹配</span>
-            <div class="tag-pills-list">
-              <span class="tag-chip target">#高数强化刷题搭档</span>
-              <span class="tag-chip target">#每日错因交叉审核</span>
-              <span class="tag-chip target">#作息打卡严守自律</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="demand-card-footer">
-          <div class="peer-indicator">
-            <div class="peer-avatar">学</div>
-            <span>示例对端：理学院 应用数学研学小组智能体</span>
-          </div>
-          <button class="btn-card-detail" onclick="openDetailModal(6)">查看对接详情 ›</button>
-        </div>
-      </article>
-
     </div>
-
     <!-- Empty Search State -->
     <div class="empty-state" id="emptyStateBox">
       <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1900,7 +1649,7 @@
     <div class="modal-sheet">
       <button class="modal-close-btn" onclick="closeDetailModal()" title="关闭">✕</button>
       <div class="modal-header-tag" id="modalTag">互助需求 · 对接演示</div>
-      <h3 class="modal-title" id="modalTitle">科研需求单详情与双端拍板</h3>
+      <h3 class="modal-title" id="modalTitle">合作需求详情</h3>
 
       <div id="modalDesc" style="font-size:13.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:14px;"></div>
 
@@ -1921,7 +1670,7 @@
         <div class="topo-node">
           <div class="topo-role">协作方</div>
           <div class="topo-name" id="modalTargetTeam">信息与计算机学院视觉组</div>
-          <div class="topo-dept" id="modalTargetDept">轻量化算法对端 (匹配 98.6%)</div>
+          <div class="topo-dept" id="modalTargetDept">图像识别与部署</div>
         </div>
       </div>
 
@@ -1933,9 +1682,9 @@
       <div class="modal-actions" id="modalActionArea">
         <button class="btn-auth-confirm" id="btnAuthConfirm" onclick="confirmPeerCollaboration()">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          <span>模拟确认协作意向</span>
+          <span>起草组队意向</span>
         </button>
-        <button class="btn-auth-cancel" onclick="closeDetailModal()">暂存待研判</button>
+        <button class="btn-auth-cancel" onclick="closeDetailModal()">返回广场</button>
       </div>
 
       <div id="authResultNotice" style="display:none">
@@ -1999,22 +1748,29 @@
     const DEMANDS_DATA = [
   {
     "id": 1,
-    "title": "茶树叶部病斑多光谱反射率采样与端侧轻量化算法联合验证",
+    "title": "挑战杯组队 · 茶树叶片病斑识别",
     "category": "data",
-    "categoryName": "科研实验",
+    "categoryName": "竞赛组队",
     "dept": "茶树生物学重点实验室",
     "sourceTeam": "茶树生物学重点实验室 · 农科团队",
     "sourceDept": "茶学多模态数据与理化实验工位",
     "targetTeam": "信息与计算机学院 · 视觉课题组",
-    "targetDept": "轻量化算法与边缘计算芯片 (契合度 98.6%)",
+    "targetDept": "轻量化算法与边缘计算芯片",
     "display": "茶学重点实验室 ‹-› 计算机视觉组",
     "accent": "#38bdf8",
-    "offer": "茶园多光谱航测图谱(400-1000nm)、40GB原始点云标本、野外光谱仪设备机时",
-    "seek": "针对树冠重叠叶片的轻量化 YOLOv9 / MobileNet 剪枝模型，模型体积小于15MB",
-    "desc": "课题组已在舒城、黄山茶园采集5000+组高精度病害多光谱与叶绿素反射率样本并完成真值标注，急寻擅长YOLO轻量化剪枝与端侧部署的工科同学联合申报挑战杯与顶级期刊验证。（本信息为虚构，仅供比赛展示）",
+    "offer": "茶园采集的叶片病斑照片和标注数据",
+    "seek": "寻找能做图像识别、模型轻量化和端侧部署的队友",
+    "desc": "我们准备参加挑战杯，已整理茶园叶片照片和病斑标注。希望找一位同学一起训练识别模型，并在移动设备上验证效果。此为组队示例。",
     "bg": [
       "#070a12",
       "#0f172a"
+    ],
+    "keywords": "茶学 茶树 茶国重 病斑 多光谱 高光谱 图像 样本 计算机视觉 yolo 算法 目标检测 边缘计算 剪枝 竞赛 组队 挑战杯 大创",
+    "skill": "图像识别与部署",
+    "tags": [
+      "data",
+      "study",
+      "algo"
     ]
   },
   {
@@ -2026,7 +1782,7 @@
     "sourceTeam": "工学院 · 智能农业装备工程团队",
     "sourceDept": "农田旋耕作业振动测试台架",
     "targetTeam": "自动化与物联网工程团队",
-    "targetDept": "微控制器与轻量化时序模型 (契合度 95.2%)",
+    "targetDept": "微控制器与轻量化时序模型",
     "display": "智能农机装备中心 ‹-› 嵌入式物联网组",
     "accent": "#f59e0b",
     "offer": "雷沃2004拖拉机深松整地三轴加速度1000Hz实测时序、机具试验场实机测试台",
@@ -2035,6 +1791,11 @@
     "bg": [
       "#0d0c0a",
       "#261a0b"
+    ],
+    "keywords": "工学院 农机 拖拉机 智能农机 振动 传感器 时序 遥测 嵌入式 stm32 rknn 边缘计算 算法 模型 预测",
+    "skill": "时序信号分析",
+    "tags": [
+      "algo"
     ]
   },
   {
@@ -2046,7 +1807,7 @@
     "sourceTeam": "生命科学学院 · 植物免疫组",
     "sourceDept": "周四晚段激光共聚焦显微镜已约机时",
     "targetTeam": "农学院 · 作物生理遗传实验室",
-    "targetDept": "近红外光谱吸收机时 (契合度 97.4%)",
+    "targetDept": "近红外光谱吸收机时",
     "display": "作物抗逆育种团队 ‹-› 代谢组学实验室",
     "accent": "#a855f7",
     "offer": "农科大楼生命科学中心 Leica SP8 共聚焦激光显微镜 4小时专属预约机时",
@@ -2055,6 +1816,11 @@
     "bg": [
       "#0e0914",
       "#200e30"
+    ],
+    "keywords": "生科院 生命科学 仪器 机时 共享 借仪器 显微镜 激光共聚焦 荧光 切片 近红外 国重室 实验排期",
+    "skill": "仪器共享",
+    "tags": [
+      "instrument"
     ]
   },
   {
@@ -2066,7 +1832,7 @@
     "sourceTeam": "植物保护学院 · 农业昆虫团队",
     "sourceDept": "庐江试验基地连片水稻田间多光谱航测图谱",
     "targetTeam": "智能科学与技术本科大创团队",
-    "targetDept": "PyTorch模型调优与大创算法主力 (契合度 96.8%)",
+    "targetDept": "PyTorch模型调优与大创算法主力",
     "display": "植物保护学院 ‹-› 智科算法大创组",
     "accent": "#10b981",
     "offer": "合肥高刘教学科研试验基地大疆M350航测多光谱正射影像、水稻虫情实地标定集",
@@ -2075,6 +1841,12 @@
     "bg": [
       "#080f0c",
       "#0d261e"
+    ],
+    "keywords": "植保 植保学院 植物保护 水稻 飞虱 病虫害 无人机 高光谱 遥感 图谱 标注 竞赛 组队 互联网+ 挑战杯 pytorch 挑战杯",
+    "skill": "图像标注与训练",
+    "tags": [
+      "study",
+      "data"
     ]
   },
   {
@@ -2086,7 +1858,7 @@
     "sourceTeam": "园艺学院 · 设施果树生理学组",
     "sourceDept": "2000组梨/桃果品手持光谱与糖度对照",
     "targetTeam": "软件工程移动端开发团队",
-    "targetDept": "1D-CNN光谱回归与手机离线推理 (契合度 94.1%)",
+    "targetDept": "1D-CNN光谱回归与手机离线推理",
     "display": "果树生理团队 ‹-› 移动端与传感器组",
     "accent": "#ec4899",
     "offer": "500组砀山酥梨与长丰草莓可溶性固形物(糖度)折光仪破坏性真实测定值",
@@ -2095,6 +1867,11 @@
     "bg": [
       "#130a10",
       "#2c0e20"
+    ],
+    "keywords": "园艺 园艺学院 水果 桃 梨 糖度 无损检测 探头 近红外 光谱 cnn 回归 手机 端侧 离线",
+    "skill": "光谱回归",
+    "tags": [
+      "algo"
     ]
   },
   {
@@ -2106,7 +1883,7 @@
     "sourceTeam": "信息与计算机学院 · 学业互助组",
     "sourceDept": "未定式极限与级数敛散性错因拓扑题库",
     "targetTeam": "理学院 · 应用数学研学小组",
-    "targetDept": "高数强化解题搭档 (契合度 99.0%)",
+    "targetDept": "高数强化解题搭档",
     "display": "信智学院学业组 ‹-› 理学院应用数学组",
     "accent": "#6366f1",
     "offer": "计算机专业 408 核心重难点代码手写推演、操作系统内存分页管理内核思维导图",
@@ -2115,10 +1892,14 @@
     "bg": [
       "#0a0b16",
       "#141733"
+    ],
+    "keywords": "考研 数学 高数 408 计算机 题库 认知 诊断 拓扑 盲区 复习 组队 自习室 学业",
+    "skill": "高数与考研",
+    "tags": [
+      "study"
     ]
   }
 ];
-
     // --------------------------------------------------------------------------
     // 视图切换控制器
     // --------------------------------------------------------------------------
@@ -2169,30 +1950,23 @@
     }
 
     function renderDraftGrid() {
-      const grid = document.getElementById('demandsGrid');
-      grid.querySelectorAll('.local-draft-card').forEach(card => card.remove());
-      [...DEMANDS_DATA].reverse().filter(item => item.isDraft).forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'demand-card local-draft-card';
-        card.dataset.category = item.category;
-        card.dataset.keywords = [item.title, item.dept, item.desc, item.offer, item.seek].join(' ');
-        card.innerHTML = `
-          <div class="demand-card-top">
-            <span class="dept-badge">本机草稿</span>
-            <h2 class="demand-title">${escapeCardText(item.title)}</h2>
-            <p class="demand-desc">${escapeCardText(item.desc)}</p>
-          </div>
-          <div class="demand-card-footer">
-            <span>待联系</span>
-            <button type="button" class="btn-card-detail">查看草稿 ›</button>
-          </div>`;
-        card.querySelector('button').addEventListener('click', () => openDetailModal(item.id));
-        grid.prepend(card);
+      const grid=document.getElementById('demandsGrid');
+      grid.replaceChildren();
+      DEMANDS_DATA.forEach(item=>{
+        item.tags ||= /比赛|竞赛|组队|队友|挑战杯|考研/.test(item.title+item.desc)?['study']:['data'];
+        item.search = [item.title,item.categoryName,item.dept,item.desc,item.offer,item.seek,item.skill,item.keywords,item.sourceTeam,item.targetTeam].join(' ').toLowerCase();
+        const card=document.createElement('article');
+        card.className='demand-card'+(item.isDraft?' local-draft-card':'');
+        card.dataset.category=item.category;
+        card.innerHTML=`<div class="demand-card-top"><div class="demand-card-header"><span class="dept-badge">${escapeCardText(item.dept||'本机草稿')}</span><span class="match-rate-badge">${escapeCardText(item.skill||'仅本机')}</span></div>
+        <h2 class="demand-title">${escapeCardText(item.title)}</h2><p class="demand-desc">${escapeCardText(item.desc)}</p>
+        <p class="demand-desc"><strong>已有资源　</strong>${escapeCardText(item.offer||'待补充')}</p>
+        <p class="demand-desc"><strong>需要协助　</strong>${escapeCardText(item.seek||'待补充')}</p></div>
+        <div class="demand-card-footer"><small>${item.isDraft?'草稿 · 尚未发布':'示例需求'}</small><button type="button" class="btn-card-detail">查看详情 ›</button></div>`;
+        card.querySelector('button').onclick=()=>openDetailModal(item.id);grid.append(card);
       });
-      document.querySelectorAll('.filter-pill').forEach(pill => {
-        const category = pill.dataset.category;
-        const count = DEMANDS_DATA.filter(item => category === 'all' || item.category === category).length;
-        pill.querySelector('.filter-count').textContent = '(' + count + ')';
+      document.querySelectorAll('.filter-pill').forEach(pill=>{
+        pill.querySelector('.filter-count').textContent='('+DEMANDS_DATA.filter(item=>pill.dataset.category==='all'||item.tags.includes(pill.dataset.category)).length+')';
       });
     }
 
@@ -2405,44 +2179,15 @@
     }
 
     function filterCards() {
-      // Filter grid cards
-      const gridCards = document.querySelectorAll('.demand-card');
-      let visibleGridCount = 0;
-      gridCards.forEach(card => {
-        const cat = card.getAttribute('data-category') || '';
-        const keywords = (card.getAttribute('data-keywords') || '') + ' ' + (card.textContent || '');
-        const lowerText = keywords.toLowerCase();
-
-        const matchCat = (currentCategory === 'all') || (cat === currentCategory);
-        const matchQuery = (!currentQuery) || lowerText.includes(currentQuery);
-
-        if (matchCat && matchQuery) {
-          card.style.display = 'flex';
-          visibleGridCount++;
-        } else {
-          card.style.display = 'none';
-        }
+      const grids=document.querySelectorAll('#demandsGrid .demand-card');
+      let visibleGridCount=0;
+      DEMANDS_DATA.forEach((item,index)=>{
+        const visible=(currentCategory==='all'||item.tags.includes(currentCategory))&&currentQuery.split(/\s+/).every(term=>item.search.includes(term));
+        grids[index].style.display=visible?'flex':'none';
+        document.getElementById('deckCard-'+item.id).style.display=visible?'block':'none';
+        if(visible)visibleGridCount++;
       });
-
-      // Filter 3D deck cards
-      const deckCards = document.querySelectorAll('.deck-card-article');
-      let visibleDeckCount = 0;
-      deckCards.forEach(card => {
-        const cat = card.getAttribute('data-category') || '';
-        const keywords = card.getAttribute('data-keywords') || '';
-        const lowerText = keywords.toLowerCase();
-
-        const matchCat = (currentCategory === 'all') || (cat === currentCategory);
-        const matchQuery = (!currentQuery) || lowerText.includes(currentQuery);
-
-        if (matchCat && matchQuery) {
-          card.style.display = 'block';
-          visibleDeckCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
+      const visibleDeckCount=visibleGridCount;
       const visibleCount = currentViewMode === 'deck' ? visibleDeckCount : visibleGridCount;
       const countEl = document.getElementById('visibleDemandsCount');
       if (countEl) countEl.textContent = visibleCount;
@@ -2461,6 +2206,14 @@
       if (!item) return;
 
       document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('btnAuthConfirm').onclick=()=>{
+        closeDetailModal();
+        document.getElementById('pubTitle').value=('组队意向 · '+item.title).slice(0,80);
+        document.getElementById('pubDesc').value='我想参加“'+item.title+'”。我可以负责：';
+        document.getElementById('pubTargetTags').value=item.seek.slice(0,120);
+        openPublishModal();
+        document.getElementById('pubDesc').focus();
+      };
       document.getElementById('modalDesc').textContent = item.desc;
       document.getElementById('modalSourceTeam').textContent = item.sourceTeam;
       document.getElementById('modalSourceDept').textContent = item.sourceDept;
@@ -2527,6 +2280,8 @@
       openDetailModal(id);
     }
 
+    function selectTeam(){setCategoryFilter('study');document.getElementById('plazaSearchInput').value='挑战杯';handleSearchInput('挑战杯')}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetailModal();closePublishModal()}});
     // 初始化
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -2543,6 +2298,14 @@
       renderDraftGrid();
       renderDeck();
       filterCards();
+      const params=new URLSearchParams(location.search);
+      if(params.get('category')==='study')setCategoryFilter('study');
+      if(params.has('q')){const q=params.get('q').slice(0,60);document.getElementById('plazaSearchInput').value=q;handleSearchInput(q)}
+      if(params.has('notice')){
+        const title=params.get('notice').slice(0,120);
+        document.getElementById('noticeContext').textContent='来自通知 · '+title+'　下方为组队示例，可新建自己的需求。';
+        document.getElementById('pubTitle').value=('找队友 · '+title).slice(0,80);
+      }
       deckFrame = requestAnimationFrame(updateDeckPhysics);
     });
   </script>

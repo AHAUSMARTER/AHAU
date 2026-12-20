@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程资料 · 安农智办</title><link rel="stylesheet" href="companion.css"></head>
+<body><header><a href="index.html"><img src="anau_ai_logo.png" alt="">安农智办</a><a href="https://ahau-course.pages.dev/06-课程索引/" target="_blank" rel="noopener">原始课程索引 ↗</a></header><main><h1>课程资料</h1><p id="summary">正在读取本地目录…</p>
+<div class="row"><input id="query" type="search" class="grow" aria-label="课程或文件名" placeholder="搜课程或文件名，例如物理化学、高数、线代"><select id="folder" aria-label="课程分类"><option value="">全部分类</option></select><a class="btn" href="diagnosis.html">错题工坊</a></div>
+<p role="status" id="count"></p><div id="files"></div>
+<dialog id="reader"><div class="row"><h3 class="grow" id="title"></h3><button id="close">关闭</button></div><p>拖动框选题目，带到错题工坊校对。原件来自课程共享库。</p><nav><a class="btn primary" id="study">进入错题工坊</a><a class="btn" id="original" target="_blank" rel="noopener">打开原文件</a></nav><div class="row" style="position:sticky;top:-20px;background:white;z-index:2"><button id="prev" disabled>上一页</button><button id="next" disabled>下一页</button><button id="move" type="button">切换滚动</button><button id="clip" class="primary" disabled>分析选中题目</button><small id="progress" role="status">正在读取试卷…</small></div>
+ <div style="position:relative;line-height:0"><canvas id="pdf" hidden style="width:100%;cursor:crosshair;touch-action:none"></canvas><span hidden id="selection" style="position:absolute;pointer-events:none;border:2px solid #08704e;background:#04b77122"></span></div></dialog></main>
+<script>
+const $=id=>document.getElementById(id);let all=[];
+function el(tag,text,cls){let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+ const q=$('query').value.toLowerCase().trim().replace(/^高数$/,'高等数学').replace(/^线代$/,'线性代数').replace(/^普化$/,'普通化学');let n=0;
+ $('files').replaceChildren();
+ all.forEach((course,i)=>{
+  if($('folder').value&&$('folder').value!==course.folder)return;
+  let d=el('details',''),s=el('summary',course.name),k=0;d.append(s);
+  course.files.forEach(([name,size,url],j)=>{
+   if(!(course.name+' '+name).toLowerCase().includes(q))return;k++;n++;
+   const row=el('div','','row'),label=el('div','','grow');label.append(el('h3',name),el('small',size));row.append(label);
+   const a=el('a','打开原件 ↗','btn');a.href=url;a.target='_blank';a.rel='noopener';row.append(a);
+   let dest='diagnosis.html?paper='+i+'-'+j;
+   if(/\.pdf$/i.test(name)&&url.startsWith('https://ahau-course.pages.dev/')){
+    let b=el('button','预览');b.onclick=()=>{$('title').textContent=name;$('study').href=dest;$('original').href=url;$('reader').showModal();$('reader').scrollTop=0;$('progress').textContent='正在读取试卷…';import('./paper_reader.mjs').then(m=>{if($('reader').open&&$('original').href===url)m.loadPaper(url)}).catch(()=>{$('progress').textContent='当前浏览器无法预览，请打开原文件。'})};row.append(b);
+   }
+   let study=el('a','分析错题','btn primary');study.href=dest;row.append(study);d.append(row)
+  });
+  if(k){s.append(el('small',k+' 份文件'));d.open=!!q||(!n?false:n===k);$('files').append(d)}
+ });$('count').textContent=n?'找到 '+n+' 份文件':'没有找到资料，试试缩短关键词或切换分类。'
+}
+$('close').onclick=()=>$('reader').close();
+fetch('courses.json').then(r=>r.json()).then(data=>{all=data;let folders=[...new Set(all.map(c=>c.folder))];
+ $('summary').textContent='2026 年 12 月 20 日收录 '+folders.length+' 类、'+all.reduce((n,c)=>n+c.files.length,0)+' 份文件。目录可本地检索，打开原件需要联网。';
+ for(let f of folders)$('folder').add(new Option(f.slice(3),f));
+ $('query').value=new URLSearchParams(location.search).get('q')||'';$('query').oninput=$('folder').onchange=render;render()
+}).catch(()=>{$('summary').textContent='本地目录暂未加载，请打开原始课程索引。'});
+</script></body></html>

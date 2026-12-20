@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校园识图 · 安农智办</title><link rel="stylesheet" href="companion.css"><script src="lib/vision/jsfeat-min.js"></script><script src="campus_vision.js"></script></head>
+<body><header><a href="index.html"><img src="anau_ai_logo.png" alt="">安农智办</a><a href="campus_map.html">打开校园地图</a></header>
+<main><h1>校园识图</h1><p>拍下楼宇或校猫，在本机与参考照片比对。照片不会上传。</p>
+<div class="split"><section><img id="preview" src="ahau_library.jpg" alt="待比对的照片"><nav><button class="primary" id="upload">选择照片</button><button id="snap">拍照</button><input type="file" hidden accept="image/*" id="pick"><input type="file" hidden accept="image/*" capture="environment" id="camera"></nav></section>
+<section><span class="tag" id="kind">样图体验</span><h2 style="margin-top:12px" id="headline">比对照片</h2><p id="status" role="status"></p><div id="results"></div><h3 style="margin-top:22px">试用参考图</h3><div class="row" id="samples"></div></section></div>
+<details id="manage"><summary>管理本机参考库 <small id="count"></small></summary><p>确认照片中的对象后，可把左侧照片添加为新角度。仅保存在此浏览器，最多 12 张。请勿添加带有个人信息的照片。</p>
+<form class="row" id="register"><select id="type" aria-label="类别"><option>楼宇</option><option>校猫</option></select><input id="name" maxlength="24" placeholder="楼名或校猫名字" aria-label="名字" required><input id="place" placeholder="常见地点（选填）" aria-label="常见地点" maxlength="24"><button class="primary">加入参考库</button></form><p role="status" id="feedback"></p><div id="gallery"></div></details>
+</main><script>
+const $=id=>document.getElementById(id),V=CampusVision;
+function el(tag,text,cls){let e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function link(parent,text,url){let a=el('a',text,'btn');a.href=url;parent.append(a)}
+let seq=0,current,example;
+async function show(src,sample){
+ const task=++seq;current=src;example=sample;$('preview').src=src;$('kind').textContent=sample?'参考样图':'本机识别';
+ $('headline').textContent='正在比对…';$('status').textContent='正在核对图像中的局部特征';$('results').replaceChildren();$('feedback').textContent='';
+ try{
+  let rows=await V.match(src);if(task!==seq)return;
+  $('headline').textContent=rows.length?'可能是'+rows[0].name:'暂时没有可靠匹配';
+  $('status').textContent=rows.length?'请对照参考照片确认。不同角度或相似外观可能影响结果。':'试试靠近主体、拍清正面，或在下方添加新的参考照片。';
+  for(const r of rows){let row=el('div',null,'row'),i=el('img');i.src=r.src;i.alt=r.name;let info=el('div',null,'grow');info.append(el('h3',r.type+' · '+r.name),el('small',r.note||r.place||'本机添加的参考照片'));let bar=el('nav');info.append(bar);
+   if(r.place)link(bar,'地图查'+r.place,'campus_map.html?q='+encodeURIComponent(r.place));
+   if(r.type==='样题')link(bar,'查看同类样题','diagnosis.html?sample=infinitesimal');
+   else link(bar,'继续问一问','index.html?ask='+encodeURIComponent(r.name+(r.type==='楼宇'?'在哪里？':'是哪个校猫？')));
+   row.append(i,info);$('results').append(row)
+  }
+  if(!rows.length){let bar=el('nav');link(bar,'按楼名查地图','campus_map.html');link(bar,'按名字查校猫','index.html?ask=校猫图鉴');$('results').append(bar)}
+ }catch{$('headline').textContent='暂时无法比对';$('status').textContent='请换一张清晰的 JPG 或 PNG，或检查本机资源。'}
+}
+for(let r of V.builtins.slice(0,2)){let b=el('button'),i=el('img');i.src=r.src;i.alt='';b.append(i,r.name);b.onclick=()=>show(r.src,true);$('samples').append(b)}
+$('upload').onclick=()=>$('pick').click();$('snap').onclick=()=>$('camera').click();
+for(let id of ['pick','camera'])$(id).onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let task=++seq;try{let src=await V.preview(f);if(task===seq)show(src,false)}catch{$('status').textContent='读取失败，请改用 JPG 或 PNG 照片。'}};
+function gallery(){
+ let rows=V.local();$('count').textContent='2 张校园样图，已自添 '+rows.length+' 张';$('gallery').replaceChildren();
+ rows.forEach((r,j)=>{let row=el('div',null,'row photo'),i=el('img');i.src=r.src;i.alt=r.name;let b=el('button','移除');b.onclick=()=>{V.save(rows.filter((_,k)=>j!==k));gallery();show(current,example)};row.append(i,el('span',r.name,'grow'),b);$('gallery').append(row)})
+}
+$('register').onsubmit=async e=>{e.preventDefault();let rows=V.local(),type=$('type').value,name=$('name').value.trim();
+ try{if(example||!name)throw Error('请先选择自己的照片，填写名称。');if(rows.length>=12)throw Error('参考库已满，请先移除旧照片。');
+ let src=await V.thumb(current);if(rows.some(r=>r.src===src))throw Error('这张照片已添加。');
+ V.save([...rows,{src,type,name,place:$('place').value.trim()||(type==='楼宇'?name:'')}]);gallery();await show(current,false);$('feedback').textContent='已保存在本机。可再选择同一对象的其他角度。';
+ }catch(err){$('feedback').textContent=err.message||'保存失败，请检查浏览器可用空间。'}};
+gallery();show(V.builtins[location.search.includes('cat')?0:1].src,true);
+</script></body></html>

@@ -143,3 +143,7 @@ GitHub客户端从 `https://ahau-hfnk.netlify.app/ocr/v1/` 获取同版本静态
 `DiagnosisOCR` 原图预览 → 用户点击“发送图片到学校识题” → 本机Canvas缩放与编码（最长边2200px，8MiB base64限制）→ `CampusModel.recognizeImage` → 固定学校Chat Completions接口的 `user.content` 文本与image_url数组 → 转写结果进入校对框 → 用户确认后作为文字提交解题。普通文字聊天保持原路径；图片入口不调用不支持图片的本地文字代理。
 
 按DeepSeek官方图片输入文档实现：https://api-docs.deepseek.com/guides/vision/ 。学校自定义模型名与部署能力不能由官方公有API文档推断，需校园网携有效Key实测。图片不会自动上传；本机OCR与学校图片请求的说明已分别展示。禁止把已知例题识别失败后用样题答案兜底。
+
+## 2026-12-20 参赛版增量
+入口为 index.html。vision.html 与大厅复用 campus_vision.js 和本地 jsfeat 0.0.8。采用多尺度角点、旋转描述子、相似变换内点计数，命中给出候选，不宣称概率。照片库仅在用户确认加入时写入独立 localStorage 键 anau_local_gallery_v1，限制 12 条，可在界面移除。旧会话和广场草稿结构未变。
+通知到广场传公开标题，识图到地图传地点，进入问答只预填不自动发送。courses.html 使用 courses.json 和本地 PDF.js 4.10.38，原件从资料库读取。paper_reader.mjs 把选区临时写入 sessionStorage 的 anau_paper_clip，目标页按本次编号取出即删。study_formula.js 只传数学符号和允许的函数，返回时恢复题面，实时问题不自动提交。无数据库变更。回滚时恢复备份文件，删除此次新增文件即可。

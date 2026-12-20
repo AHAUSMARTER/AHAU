@@ -9,7 +9,7 @@
   <script defer src="lib/katex/katex.min.js"></script>
   <script defer src="lib/katex/auto-render.min.js"></script>
   <script src="lib/marked.min.js"></script>
-  <script defer src="diagnosis_render.js?v=1"></script>
+  <script defer src="lib/vision/jsfeat-min.js"></script><script defer src="campus_vision.js"></script><script defer src="diagnosis_render.js?v=1"></script>
   <script src="campus_model.js?v=school-v41-flash" defer></script>
   <link rel="stylesheet" href="campus_model.css?v=shared2">
   <script src="diagnosis_ocr.js?v=vision4" defer></script>
@@ -933,7 +933,7 @@
   </style>
   <link rel="stylesheet" href="assets/site-theme.css?v=1">
   <link rel="stylesheet" href="diagnosis_results.css?v=1">
-</head>
+<link rel="stylesheet" href="journey.css"><script src="study_formula.js"></script></head>
 <body>
 
   <!-- Top Navigation Bar -->
@@ -964,7 +964,7 @@
       <div class="lesson-overline">安农智办 · 学习工具</div>
       <h1 class="landing-title">错题工坊</h1>
       <p class="landing-desc">从一道错题出发，梳理解题步骤和易错点。</p>
-      <div class="lesson-intro-grid">
+      <div id="paperInfo"></div><div class="next-actions"><a href="courses.html">选择课程试卷</a><a href="math_lab.html">打开函数工坊</a></div><div class="lesson-intro-grid">
         <div class="lesson-entry">
           <label for="promptInput" class="lesson-field-label">题目文字</label>
           <form class="mo-input" id="moForm" onsubmit="handleFormSubmit(event)">
@@ -978,14 +978,14 @@
               <button type="submit" class="mo-send" id="btnSend" disabled>查看解析</button>
             </div>
           </form>
-          <section id="ocrPanel" class="ocr-panel" aria-label="图片文字识别" hidden>
+          <a id="quickPlot" class="journey-link" style="margin-top:12px;display:none" href="math_lab.html">绘制题中函数</a><section id="ocrPanel" class="ocr-panel" aria-label="图片文字识别" hidden>
             <div class="ocr-heading"><strong>图片识别</strong><button id="ocrRemove" type="button">移除图片</button></div>
-            <p id="ocrFilename" class="ocr-hint"></p>
-            <img id="ocrPreview" alt="待识别的题目图片" class="ocr-preview">
+            <button type="button" class="journey-link" hidden id="alignSample">与第 11 题相似 · 对照样题校正指数</button><p id="ocrFilename" class="ocr-hint"></p>
+            <img id="ocrPreview" title="点击放大" style="cursor:zoom-in" alt="待识别的题目图片" class="ocr-preview">
             <p id="ocrStatus" role="status" aria-live="polite"></p>
             <progress id="ocrProgress" max="1" aria-label="文字识别进度" hidden></progress>
             <button id="ocrVision" type="button" hidden>发送图片到学校识题（含公式）</button>
-            <div id="ocrReview" hidden>
+            <div id="ocrReview" hidden><p style="font-size:14px;color:#905416">请对照原图核对指数、负号、分母和括号。点原图可放大。</p>
               <label for="ocrText" class="lesson-field-label">识别文字（可修改）</label>
               <textarea id="ocrText" class="mo-field" rows="6" spellcheck="false"></textarea>
               <button id="ocrApply" class="ocr-apply" type="button" disabled>用校对后的文字替换题目</button>
@@ -1021,7 +1021,7 @@
         <h1 class="mo-a-head"><span>错题解析</span></h1>
         <p class="mo-a-body" id="moAnswerBody"></p>
       </div>
-      <div class="result-actions"><button type="button" class="mo-reset" onclick="editCurrentQuestion()">修改题目</button><button type="button" class="mo-reset" id="btnReset" onclick="resetMorphState()">解析下一题</button></div>
+      <div class="result-actions"><a class="journey-link" id="plotQuestion" href="math_lab.html">用函数图验证</a><button type="button" class="mo-reset" onclick="editCurrentQuestion()">修改题目</button><button type="button" class="mo-reset" id="btnReset" onclick="resetMorphState()">解析下一题</button></div>
     </section>
 
     <details class="solution-question" id="resultQuestion" hidden><summary>查看本次题目</summary><p id="resultQuestionText"></p></details>
@@ -1399,11 +1399,14 @@
       }
     };
 
+    let photoVersion=0;
     let activeSampleKey = null;
     let activeUploadFile = null;
     let currentReportData = null;
 
     function handleInputChange(val) {
+      const quick=document.getElementById('quickPlot');
+      if(quick){const dest=plotDestination(val);quick.style.display=dest?'inline-block':'none';quick.href=dest||'math_lab.html'}
       const btn = document.getElementById('btnSend');
       btn.disabled = !val.trim() || Boolean(window.DiagnosisOCR?.blocksSubmit);
       if (activeSampleKey && val.trim() !== SAMPLES[activeSampleKey].prompt.trim()) {
@@ -1419,11 +1422,16 @@
       activeSampleKey = null;
       activeUploadFile = null;
       document.getElementById('uploadTag').style.display = 'none';
-      await window.DiagnosisOCR.select(evt.target.files[0]);
+      const ref=document.getElementById('alignSample');ref.hidden=true;
+      const input=evt.target.files[0],token=++photoVersion;
+      const job=window.DiagnosisOCR.select(input);
+      try{const rows=await CampusVision.match(await CampusVision.preview(input));await job;
+        if(token===photoVersion&&rows[0]?.type==='样题'&&!document.getElementById('ocrPanel').hidden)ref.hidden=false;
+      }catch{await job}
     }
 
     function loadSample(key) {
-      window.DiagnosisOCR?.reset();
+      photoVersion++;history.replaceState(null,'');window.DiagnosisOCR?.reset();
       activeSampleKey = key;
       activeUploadFile = null;
       document.getElementById('fileUpload').value = '';
@@ -1462,6 +1470,7 @@
     }
 
     function editCurrentQuestion() {
+      history.replaceState(null,'');
       document.getElementById('moAnswer').hidden = true;
       document.getElementById('resultQuestion').hidden = true;
       document.getElementById('reportWrap').classList.remove('show');
@@ -1535,6 +1544,11 @@
       document.getElementById('resultQuestion').hidden = false;
       document.getElementById('resultQuestion').open = false;
       updateCampusNetworkUI();
+      const plotLink=document.getElementById('plotQuestion');
+      const plotType=activeSampleKey==='infinitesimal'?'ratio':activeSampleKey==='gaoshu'?'limit':guessPlot(inputVal);
+      const destination=plotType?'math_lab.html?plot='+plotType:plotDestination(inputVal);
+      plotLink.href=destination||'math_lab.html';
+      plotLink.textContent=destination?'绘制本题函数':'打开函数工坊';
       wrap.classList.add('show');
       resultBar.focus({ preventScroll: true });
       resultBar.scrollIntoView({ block: 'start' });
@@ -1663,7 +1677,7 @@
     }
 
     function resetMorphState() {
-      window.DiagnosisOCR?.reset();
+      photoVersion++;history.replaceState(null,'');window.DiagnosisOCR?.reset();
       currentReportData = null;
       activeSampleKey = null;
       activeUploadFile = null;
@@ -1696,5 +1710,69 @@
       updateCampusNetworkUI();
     });
   </script>
+<dialog id="enlarge" style="width:94vw;border:0;border-radius:14px"><button class="journey-link" onclick="this.closest('dialog').close()">关闭大图</button><img alt="题目大图" style="display:block;width:100%;margin-top:12px"></dialog>
+<script>
+function plotDestination(s){
+ const k=guessPlot(s);if(k)return 'math_lab.html?plot='+k;
+ const expr=window.StudyFormula?.extract(s);
+ if(expr)return 'math_lab.html#expr='+encodeURIComponent(expr);
+ return '';
+}
+function guessPlot(s){
+ const t=s.replace(/\s/g,'').toLowerCase();
+ if(/1[-−](e\^\(?sin|exp\(sin)/.test(t)&&/g\(x\)=x|\/x|与x/.test(t))return 'ratio';
+ if(/sin\(?x\)?-x/.test(t)&&/x(\^3|³)/.test(t))return 'limit';
+ if(/^(y=|f\(x\)=)?x(\^2|²)$/.test(t))return 'square';
+ if(/^(y=|f\(x\)=)?sin\(x\)$/.test(t))return 'sin';
+ return '';
+}
+window.addEventListener('DOMContentLoaded',async()=>{
+ const params=new URLSearchParams(location.search);
+ const ref=document.getElementById('alignSample'),prompt=document.getElementById('promptInput');
+ ref.onclick=()=>{
+   const field=document.getElementById('ocrText');field.value=SAMPLES.infinitesimal.prompt;field.dispatchEvent(new Event('input'));
+   document.getElementById('ocrStatus').textContent='已填入内置样题文字，未调用模型。请确认与原图一致后再替换题目。';
+   field.focus()
+ };
+ document.getElementById('ocrPanel').addEventListener('click',e=>{
+   if(e.target.id!=='ocrApply')return;
+   if(prompt.value.trim()===SAMPLES.infinitesimal.prompt.trim()){activeSampleKey='infinitesimal';handleInputChange(prompt.value)}
+ });
+ for(const id of ['plotQuestion','quickPlot'])document.getElementById(id).addEventListener('click',()=>{
+   history.replaceState({...history.state,studyReturn:{report:id==='plotQuestion',sample:activeSampleKey,prompt:prompt.value}},'');
+ });
+ const previous=history.state?.studyReturn;
+ if(previous){
+   if(previous.sample&&Object.hasOwn(SAMPLES,previous.sample)){loadSample(previous.sample);if(previous.report)handleFormSubmit()}
+   else{prompt.value=previous.prompt;handleInputChange(prompt.value)}
+ }
+ if(!previous&&params.get('clip')){
+   try{let entry=JSON.parse(sessionStorage.getItem('anau_paper_clip'));
+   if(entry?.key===params.get('clip')&&/^data:image\/jpeg;base64,/.test(entry.src)){
+    const data=await (await fetch(entry.src)).blob();sessionStorage.removeItem('anau_paper_clip');
+    handleFileSelect({target:{files:[new File([data],'原卷第'+entry.page+'页选题.jpg',{type:'image/jpeg'})]}});
+   }}catch{}
+ }
+ if(!previous&&params.get('sample')==='infinitesimal')loadSample('infinitesimal');
+ const img=document.getElementById('ocrPreview'),dlg=document.getElementById('enlarge');
+ img.onclick=()=>{dlg.querySelector('img').src=img.src;dlg.showModal()};
+ document.addEventListener('paste',e=>{let f=Array.from(e.clipboardData.files).find(x=>x.type.startsWith('image/'));if(f&&!diagnosisPending){e.preventDefault();handleFileSelect({target:{files:[f]}})}});
+ const match=/^(\d+)-(\d+)$/.exec(params.get('paper')||'');if(!match)return;
+ const box=document.getElementById('paperInfo');
+ try{const arr=await fetch('courses.json').then(r=>r.json());const [name,size,url]=arr[+match[1]].files[+match[2]];
+ const a=document.createElement('a');a.textContent='原卷 · '+name+' ↗';a.href=url;a.rel='noopener';a.target='_blank';a.className='journey-link';
+ box.append(a,document.createElement('br'),'打开原卷，截取一道题后粘贴或上传。题目经你确认后再提交。');
+ }catch{box.textContent='未能读取这份资料，请返回课程目录重新选择。'}
+});
+</script><style>
+#paperInfo:not(:empty){margin:16px 0;line-height:2;overflow-wrap:anywhere;font-size:14px}
+.result-actions{flex-wrap:wrap}
+#ocrPreview{width:100%;object-fit:contain;max-height:310px}
+@media(min-width:900px){
+.lesson-intro-grid:has(#ocrPanel:not([hidden])){grid-template-columns:1fr!important}
+.lesson-intro-grid:has(#ocrPanel:not([hidden])) .lesson-samples{display:none}
+#ocrPanel:not([hidden]):has(#ocrReview:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}
+#ocrPanel>*{grid-column:1/-1}#ocrPanel #ocrPreview{grid-column:1;grid-row:3;align-self:center}#ocrPanel #ocrReview{grid-column:2;grid-row:3}
+}</style>
 </body>
 </html>
